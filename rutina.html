@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#12283A">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rutina de mañana: rodillas y hombro</title>
+<meta name="claude:search" content="Rutina diaria de 14 minutos para hacer por la mañana con ejercicios de propiocepción de rodillas y de fortalecimiento del manguito rotador del hombro con banda elástica. Lista de ejercicios con series, explicación, temporizador y casillas para marcar lo hecho cada día, con tres niveles de progresión. Estilo app móvil, fisioterapia preventiva para triatlón.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EAF1F4; --surface:#FFFFFF; --ink:#12283A; --muted:#566978; --line:#D2DEE5;
+  --swim:#1F78B4; --bike:#2E8B57; --run:#C23A2E; --cf:#5E5A7A; --race:#D49A00; --knee:#B5651D; --sh:#1F78B4;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1922; --surface:#14232E; --ink:#E5EDF2; --muted:#93A5B2; --line:#243849;
+    --swim:#55A9E0; --bike:#4DBB80; --run:#EA6A5B; --cf:#A49ECB; --race:#F0B72A; --knee:#E39A5A; --sh:#55A9E0;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1922; --surface:#14232E; --ink:#E5EDF2; --muted:#93A5B2; --line:#243849;
+  --swim:#55A9E0; --bike:#4DBB80; --run:#EA6A5B; --cf:#A49ECB; --race:#F0B72A; --knee:#E39A5A; --sh:#55A9E0;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Barlow,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px 56px}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(2.1rem,8vw,3rem)}
+.sub{color:var(--muted);margin:6px 0 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0}
+.chip{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .95rem Barlow,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer;text-decoration:none}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--swim);outline-offset:2px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px;border-left:5px solid var(--tc,var(--line))}
+.note{color:var(--muted);font-size:.9rem}
+.btn{appearance:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 .9rem Barlow,sans-serif;padding:6px 12px;border-radius:8px;cursor:pointer}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--bike);width:0;transition:width .2s}
+.block{margin-top:26px}
+.block h2{font-size:1.7rem;display:flex;align-items:baseline;gap:10px}
+.block h2 span{font:500 .95rem Barlow,sans-serif;color:var(--muted)}
+.ex{display:grid;grid-template-columns:1fr auto;gap:6px 12px}
+.ex h3{font-size:1.3rem}
+.dose{font-weight:600;margin:2px 0 4px}
+.how{margin:0;color:var(--muted);font-size:.93rem}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.side input{width:26px;height:26px;accent-color:var(--bike);cursor:pointer}
+.done{opacity:.6}
+.done .dose{text-decoration:line-through}
+.timer{font-variant-numeric:tabular-nums;min-width:64px}
+.timer.run{background:var(--bike);color:#fff;border-color:var(--bike)}
+.rules li{margin:4px 0}
+
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+.appnav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.appnav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 10px;color:var(--muted);text-decoration:none;font:600 .8rem Barlow,"Helvetica Neue",Arial,sans-serif}
+.appnav a span{font-size:1.35rem;line-height:1}
+.appnav a[aria-current="page"]{color:var(--ink)}
+.appnav a[aria-current="page"] span{transform:scale(1.1)}
+.appnav a:focus-visible{outline:3px solid var(--swim);outline-offset:-3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Rutina de mañana</h1>
+  <p class="sub">Rodillas y hombro. Unos 14 minutos, de lunes a sábado por la mañana. Material: banda elástica ligera y un cojín.</p>
+
+  <div class="top">
+    <div class="chips" role="group" aria-label="Nivel" id="levels">
+      <button class="chip" data-l="1">Nivel 1</button>
+      <button class="chip" data-l="2">Nivel 2</button>
+      <button class="chip" data-l="3">Nivel 3</button>
+    </div>
+    <button class="btn" id="reset">Reiniciar hoy</button>
+  </div>
+  <p class="note" id="lvlnote"></p>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  <p class="note" id="prog"></p>
+
+  <div id="list"></div>
+
+  <div class="card" style="--tc:var(--race)">
+    <h3>Reglas</h3>
+    <ul class="rules">
+      <li>Movimientos lentos y controlados: la calidad importa más que la carga.</li>
+      <li>Molestia leve (hasta 3 de 10) es aceptable; si el dolor aumenta durante o al día siguiente, baja de nivel o para.</li>
+      <li>Si tu fisio te ha pautado ejercicios concretos, esos van primero; esta rutina los complementa.</li>
+      <li>Antes de nadar repite la parte de hombro en versión corta (1 serie de cada ejercicio).</li>
+    </ul>
+  </div>
+</div>
+<script>
+(function(){
+  var START=new Date(2026,10,2);
+  var EX=[
+    {b:'Rodillas',m:'unos 7 min',c:'var(--knee)'},
+    {n:'Equilibrio a una pierna',t:30,d:['2 x 30 s por pierna, descalzo y con ojos abiertos','2 x 30 s por pierna con ojos cerrados o sobre un cojín','2 x 30 s por pierna sobre un cojín, moviendo los brazos o pasándote un objeto de mano a mano'],h:'Rodilla un poco flexionada y pie bien apoyado (talón, base del dedo gordo y del meñique). La rodilla no se va hacia dentro.'},
+    {n:'Mini sentadilla a una pierna',d:['2 x 8 por pierna, bajando poco','2 x 10 por pierna, bajando un poco más','2 x 8 por pierna sobre un cojín'],h:'Baja en 3 s y sube en 1 s. La rodilla apunta al segundo dedo del pie y la cadera no cae hacia un lado.'},
+    {n:'Alcances en estrella',d:['1 ronda por pierna: 3 alcances adelante, 3 al lado y 3 atrás','2 rondas por pierna','2 rondas por pierna sobre un cojín'],h:'Apoyado en una pierna con la rodilla flexionada, toca el suelo lo más lejos que puedas con la punta del otro pie, sin cargar peso, y vuelve al centro.'},
+    {n:'Puente de glúteo a una pierna',d:['1 x 10 por pierna','2 x 10 por pierna','2 x 10 por pierna aguantando 2 s arriba'],h:'Boca arriba, un pie apoyado y la otra pierna estirada. Sube la cadera apretando el glúteo, sin arquear la zona lumbar.'},
+    {n:'Aterrizajes controlados',d:['Elevaciones de talón a una pierna: 1 x 12 por pierna, bajando en 3 s','Saltitos a una pierna en el sitio: 2 x 6 por pierna, aguanta 2 s al caer','Saltos laterales de pierna a pierna (patinador): 2 x 6 por lado, aguanta 2 s al caer'],h:'Cae suave, con la rodilla flexionada y alineada con el pie. Primero estabilidad, luego velocidad.'},
+    {b:'Hombro y manguito rotador',m:'unos 7 min',c:'var(--sh)'},
+    {n:'Movilidad inicial',t:60,d:['30 s de círculos de brazos adelante y atrás + 10 retracciones de escápulas','Igual','Igual'],h:'Círculos amplios y suaves. En las retracciones junta las escápulas hacia atrás y abajo, sin subir los hombros.'},
+    {n:'Rotación externa con banda',d:['2 x 15 por brazo','2 x 15 por brazo, banda algo más tensa','3 x 12 por brazo'],h:'Codo pegado al costado a 90º, con una toalla enrollada bajo el brazo. Gira el antebrazo hacia fuera en 2 s y vuelve en 3 s, sin girar el tronco.'},
+    {n:'Rotación interna con banda',d:['1 x 15 por brazo','2 x 12 por brazo','2 x 12 por brazo'],h:'Misma posición; la banda tira hacia fuera y llevas la mano hacia el ombligo, lento y controlado.'},
+    {n:'Separaciones de banda',d:['2 x 15','2 x 15 alternando palmas arriba y abajo','3 x 15'],h:'Brazos estirados al frente a la altura del pecho. Separa la banda hacia los lados juntando las escápulas, sin subir los hombros.'},
+    {n:'Y, T, W',d:['De pie inclinado hacia delante: 8 de cada letra, sin peso','Tumbado boca abajo: 8 de cada letra','Tumbado boca abajo con 0,5 a 1 kg en cada mano: 8 de cada letra'],h:'Pulgares hacia arriba. Dibuja una Y, luego una T y luego una W con los brazos, aguantando 1 s arriba y con los hombros lejos de las orejas.'},
+    {n:'Deslizamientos en pared',d:['1 x 10','2 x 10','2 x 10 con una banda alrededor de las muñecas'],h:'Espalda, cabeza y antebrazos contra la pared. Sube los brazos deslizándolos sin despegarlos y baja despacio.'},
+    {n:'Rotación externa a 90º',from:2,d:['','1 x 12 por brazo con banda muy ligera','2 x 12 por brazo'],h:'Brazo separado a la altura del hombro y codo a 90º, como un portero. Gira la mano hacia arriba y atrás sin mover el codo. Es el gesto que más protege el hombro al nadar.'}
+  ];
+  var today=new Date(); today.setHours(0,0,0,0);
+  var wk=Math.floor((today-START)/86400000/7)+1;
+  var auto = wk<=8 ? 1 : (wk<=18 ? 2 : 3);
+  var dkey='rutina-'+today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
+  var st={lvl:null,done:{}};
+  try{ var a=localStorage.getItem('rutina-lvl'); if(a) st.lvl=+a; var b=localStorage.getItem(dkey); if(b) st.done=JSON.parse(b)||{}; }catch(e){}
+  var lvl=st.lvl||auto;
+  function save(){ try{ localStorage.setItem(dkey,JSON.stringify(st.done)); if(st.lvl) localStorage.setItem('rutina-lvl',String(st.lvl)); }catch(e){} }
+  var timers={};
+  function render(){
+    document.querySelectorAll('#levels .chip').forEach(function(c){ c.setAttribute('aria-pressed', +c.dataset.l===lvl ? 'true':'false'); });
+    document.getElementById('lvlnote').textContent = 'Nivel recomendado hoy: '+auto+' (semana '+Math.max(1,Math.min(28,wk))+' del plan). Nivel 1 hasta S8, nivel 2 de S9 a S18 y nivel 3 desde S19. Si un nivel te cuesta, quédate en el anterior.';
+    var html='', total=0, hechos=0;
+    EX.forEach(function(e,i){
+      if(e.b){ html+=(i?'</div>':'')+'<div class="block"><h2>'+e.b+'<span>'+e.m+'</span></h2>'; html+=''; window._c=e.c; return; }
+      if(e.from && lvl<e.from) return;
+      total++; var ok=!!st.done[i]; if(ok) hechos++;
+      html+='<div class="card ex'+(ok?' done':'')+'" style="--tc:'+window._c+'"><div><h3>'+e.n+'</h3><p class="dose">'+e.d[lvl-1]+'</p><p class="how">'+e.h+'</p></div>'+
+        '<div class="side"><input type="checkbox" data-i="'+i+'" aria-label="Hecho: '+e.n+'"'+(ok?' checked':'')+'>'+
+        (e.t?'<button class="btn timer" data-t="'+e.t+'" data-i="'+i+'">▶ '+e.t+' s</button>':'')+'</div></div>';
+    });
+    html+='</div>';
+    document.getElementById('list').innerHTML=html;
+    document.getElementById('bar').style.width=(total?hechos/total*100:0)+'%';
+    document.getElementById('prog').textContent=hechos+' de '+total+' ejercicios hechos hoy';
+    document.querySelectorAll('#list input').forEach(function(x){ x.addEventListener('change',function(){ if(x.checked) st.done[x.dataset.i]=1; else delete st.done[x.dataset.i]; save(); render(); }); });
+    document.querySelectorAll('#list .timer').forEach(function(btn){ btn.addEventListener('click',function(){ startTimer(btn); }); });
+  }
+  function startTimer(btn){
+    var i=btn.dataset.i, left=+btn.dataset.t;
+    if(timers[i]){ clearInterval(timers[i]); timers[i]=null; btn.classList.remove('run'); btn.textContent='▶ '+btn.dataset.t+' s'; return; }
+    btn.classList.add('run'); btn.textContent=left+' s';
+    timers[i]=setInterval(function(){
+      left--; btn.textContent = left>0 ? left+' s' : '¡Cambia!';
+      if(left<=0){ clearInterval(timers[i]); timers[i]=null; try{ navigator.vibrate && navigator.vibrate(300); }catch(e){} setTimeout(function(){ btn.classList.remove('run'); btn.textContent='▶ '+btn.dataset.t+' s'; },1500); }
+    },1000);
+  }
+  document.querySelectorAll('#levels .chip').forEach(function(c){ c.addEventListener('click',function(){ lvl=+c.dataset.l; st.lvl=lvl; save(); render(); }); });
+  document.getElementById('reset').addEventListener('click',function(){ st.done={}; save(); render(); });
+  render();
+})();
+</script>
+<nav class="appnav" aria-label="Secciones"><a href="index.html"><span aria-hidden="true">📅</span>Calendario</a><a href="rutina.html" aria-current="page"><span aria-hidden="true">☀️</span>Mañana</a><a href="calentamientos.html"><span aria-hidden="true">🔥</span>Calentar</a></nav>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+</body>
+</html>

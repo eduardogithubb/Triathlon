@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#12283A">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plan triatlón olímpico, 16 mayo 2027</title>
+<meta name="claude:search" content="Calendario móvil tipo app de un plan de 28 semanas para un triatlón olímpico de principiante basado en el programa Garmin: sesiones diarias de natación, bici en rodillo, carrera y fuerza, rutina de mañana, comida y estiramientos por día, técnica de natación, zonas de intensidad y casillas para marcar sesiones hechas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EAF1F4; --surface:#FFFFFF; --ink:#12283A; --muted:#566978; --line:#D2DEE5;
+  --knee:#B5651D; --swim:#1F78B4; --bike:#2E8B57; --run:#C23A2E; --cf:#5E5A7A; --rest:#9AA7B0; --race:#D49A00;
+  --p1:#A9CCDD; --p2:#69A3C5; --p3:#2F6E99; --p4:#1B4A6E; --p5:#D49A00;
+  --fA:#FCE6C8; --fAi:#8A4B00; --fM:#E4EEF3; --fMi:#2C4A60; --fB:#EEF0F1; --fBi:#5E6A72; --fP:#F6DCC0; --fPi:#7A3E00;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1922; --surface:#14232E; --ink:#E5EDF2; --muted:#93A5B2; --line:#243849;
+    --knee:#E39A5A; --swim:#55A9E0; --bike:#4DBB80; --run:#EA6A5B; --cf:#A49ECB; --rest:#6D7D89; --race:#F0B72A;
+    --p1:#2C4C5E; --p2:#3B6F8F; --p3:#4E92BF; --p4:#7EB9E0; --p5:#F0B72A;
+    --fA:#4A3315; --fAi:#F7CB8E; --fM:#1E3242; --fMi:#BCD3E2; --fB:#1D2A33; --fBi:#9AA9B3; --fP:#4A2E14; --fPi:#F3C08D;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1922; --surface:#14232E; --ink:#E5EDF2; --muted:#93A5B2; --line:#243849;
+  --swim:#55A9E0; --bike:#4DBB80; --run:#EA6A5B; --cf:#A49ECB; --rest:#6D7D89; --race:#F0B72A;
+  --p1:#2C4C5E; --p2:#3B6F8F; --p3:#4E92BF; --p4:#7EB9E0; --p5:#F0B72A;
+  --fA:#4A3315; --fAi:#F7CB8E; --fM:#1E3242; --fMi:#BCD3E2; --fB:#1D2A33; --fBi:#9AA9B3; --fP:#4A2E14; --fPi:#F3C08D;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Barlow,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 64px}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(2.4rem,7vw,3.6rem);letter-spacing:-.01em}
+.sub{color:var(--muted);margin:6px 0 0;font-size:1.05rem}
+.legs{display:flex;gap:6px;margin:18px 0 0;flex-wrap:wrap}
+.leg{display:flex;align-items:baseline;gap:8px;padding:8px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.leg b{font-family:"Barlow Condensed",sans-serif;font-size:1.35rem}
+.leg i{width:10px;height:10px;border-radius:50%;display:inline-block;align-self:center}
+.leg span{color:var(--muted);font-size:.9rem}
+
+/* Phase strip: the signature element */
+.course{margin:28px 0 8px}
+.course-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;gap:12px;flex-wrap:wrap}
+.course-head h2{font-size:1.4rem}
+.count{color:var(--muted);font-size:.95rem}
+.strip{display:grid;grid-template-columns:repeat(28,1fr);gap:3px}
+.wk{appearance:none;border:0;padding:0;height:46px;border-radius:4px;cursor:pointer;position:relative;background:var(--pc)}
+.wk.d{background:repeating-linear-gradient(135deg,var(--pc) 0 4px,transparent 4px 7px),var(--surface)}
+.wk.sel{outline:3px solid var(--ink);outline-offset:2px}
+.wk.now::after{content:"";position:absolute;left:50%;bottom:-9px;width:6px;height:6px;border-radius:50%;background:var(--run);transform:translateX(-50%)}
+.wk:focus-visible{outline:3px solid var(--swim);outline-offset:2px}
+.wk.race{background:var(--race)}
+.phases{display:flex;gap:3px;margin-top:14px}
+.phases div{font-size:.8rem;color:var(--muted);border-top:2px solid var(--pc);padding-top:4px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+
+/* Tabs */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:4px;padding:14px 0 10px;margin-top:20px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{appearance:none;border:0;background:none;color:var(--muted);font:600 1rem Barlow,sans-serif;padding:8px 14px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.tab:focus-visible{outline:3px solid var(--swim);outline-offset:2px}
+section[hidden]{display:none}
+
+/* Week view */
+.wkhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:24px 0 6px}
+.wkhead h2{font-size:2rem}
+.wkdates{color:var(--muted);margin-top:2px}
+.nav{display:flex;gap:6px;flex-shrink:0}
+.btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .95rem Barlow,sans-serif;padding:8px 12px;border-radius:8px;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--swim);outline-offset:2px}
+.btn:disabled{opacity:.4;cursor:default}
+.obj{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 16px}
+.badge{font:600 .85rem Barlow,sans-serif;padding:3px 10px;border-radius:999px;color:#fff;background:var(--pc)}
+.badge.lt{color:var(--ink)}
+.obj p{margin:0;color:var(--ink)}
+.prog{color:var(--muted);font-size:.9rem;margin-left:auto}
+.days{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.day{display:grid;grid-template-columns:62px 1fr 44px;gap:12px;padding:14px 14px 14px 0;border-top:1px solid var(--line);position:relative}
+.day:first-child{border-top:0}
+.day::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--tc)}
+.day.t-brick::before{background:linear-gradient(var(--bike) 0 50%,var(--run) 50% 100%)}
+.date{padding-left:18px;line-height:1.15}
+.date b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:1.25rem}
+.date span{color:var(--muted);font-size:.85rem}
+.today{background:color-mix(in srgb,var(--swim) 8%,var(--surface))}
+.today .date b::after{content:" hoy";color:var(--run);font-size:.8rem;font-family:Barlow,sans-serif;font-weight:600}
+.kind{font:600 .8rem Barlow,sans-serif;color:var(--tc);margin:0}
+.t-brick .kind{color:var(--bike)}
+.ses{margin:1px 0 6px;font-weight:500}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0;font-size:.85rem}
+.fuel{padding:2px 9px;border-radius:999px;font-weight:600}
+.f-A{background:var(--fA);color:var(--fAi)} .f-M{background:var(--fM);color:var(--fMi)}
+.f-B{background:var(--fB);color:var(--fBi)} .f-P{background:var(--fP);color:var(--fPi)}
+.f-R{background:var(--race);color:#1a1300}
+.str{color:var(--muted)}
+.extra{margin:0 0 6px;padding-left:10px;border-left:3px solid var(--xc);font-size:.95rem}
+.extra b{color:var(--xc);font-weight:600}
+.chk{display:flex;align-items:center;justify-content:center}
+.chk input{width:22px;height:22px;accent-color:var(--bike);cursor:pointer}
+.done .ses{text-decoration:line-through;text-decoration-color:var(--muted);color:var(--muted)}
+.t-rest .chk{visibility:hidden}
+
+/* Guides */
+.guide{margin-top:24px}
+.guide h2{font-size:1.9rem;margin-bottom:6px}
+.guide h3{font-size:1.35rem;margin:26px 0 8px}
+.guide p{margin:6px 0;max-width:68ch}
+.guide ul{margin:6px 0;padding-left:20px;max-width:68ch}
+.guide li{margin:4px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;border-left:5px solid var(--tc)}
+.card h3{margin:0 0 6px;font-size:1.3rem}
+.card ul{padding-left:18px;margin:0}
+.tbl{overflow-x:auto;margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:.95rem}
+th,td{text-align:left;padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;font-family:"Barlow Condensed",sans-serif;font-size:1.05rem}
+.foot{color:var(--muted);font-size:.85rem;margin-top:36px}
+@media (max-width:600px){
+  .wrap{padding:20px 14px 48px}
+  .day{grid-template-columns:52px 1fr 36px;gap:10px}
+  .date{padding-left:14px}
+  .wk{height:38px;border-radius:3px}
+  .strip{gap:2px}
+  .wkhead h2{font-size:1.6rem}
+  .phases div{font-size:.7rem}
+}
+@media (prefers-reduced-motion:no-preference){.wk{transition:transform .15s}.wk:hover{transform:translateY(-2px)}}
+
+.more{margin-top:8px}
+.more summary{cursor:pointer;font-weight:600;font-size:.9rem;color:var(--swim)}
+.more summary:focus-visible{outline:3px solid var(--swim);outline-offset:2px;border-radius:4px}
+.more-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;padding:10px 12px;background:var(--bg);border-radius:10px}
+.more h4{font:700 1.05rem "Barlow Condensed","Arial Narrow",sans-serif;margin:0 0 4px}
+.more ul{margin:0;padding-left:18px;font-size:.9rem}
+.more li{margin:3px 0}
+.more li b{font-weight:600}
+.how{margin:0 0 6px;font-size:.92rem;color:var(--muted)}
+.how b{color:var(--ink);font-weight:600}
+.more-grid .full{grid-column:1/-1}
+.am{margin:0 0 4px;font-size:.85rem}
+.am a{color:var(--knee,#B5651D);font-weight:600;text-decoration:none}
+.more a{color:var(--swim)}
+.gen{display:block;width:100%;text-align:left;appearance:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:5px solid var(--pc);border-radius:12px;padding:10px 14px;margin-top:8px;cursor:pointer;font:inherit}
+.gen:focus-visible{outline:3px solid var(--swim);outline-offset:2px}
+.gh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:.95rem}
+.gh b{font-family:"Barlow Condensed",sans-serif;font-size:1.2rem}
+.gh em{font-style:normal;color:var(--muted);font-size:.85rem;margin-left:auto}
+.gd{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;margin-top:6px;font-size:.85rem;color:var(--muted)}
+.gd span{display:flex;gap:6px;align-items:center;min-width:0}
+.gd i{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+@media (max-width:600px){.gd{grid-template-columns:1fr}}
+@media (max-width:600px){.more-grid{grid-template-columns:1fr}}
+
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+.appnav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.appnav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 10px;color:var(--muted);text-decoration:none;font:600 .8rem Barlow,"Helvetica Neue",Arial,sans-serif}
+.appnav a span{font-size:1.35rem;line-height:1}
+.appnav a[aria-current="page"]{color:var(--ink)}
+.appnav a[aria-current="page"] span{transform:scale(1.1)}
+.appnav a:focus-visible{outline:3px solid var(--swim);outline-offset:-3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Triatlón olímpico</h1>
+    <p class="sub">28 semanas: 16 de pretemporada y base + las 12 del programa Garmin olímpico principiante. Carrera el domingo 16 de mayo de 2027.</p>
+    <div class="legs">
+      <div class="leg"><i style="background:var(--swim)"></i><b>1,5 km</b><span>natación</span></div>
+      <div class="leg"><i style="background:var(--bike)"></i><b>40 km</b><span>bici</span></div>
+      <div class="leg"><i style="background:var(--run)"></i><b>10 km</b><span>carrera</span></div>
+    </div>
+  </header>
+
+  <div class="course">
+    <div class="course-head"><h2>Recorrido del plan</h2><span class="count" id="count"></span></div>
+    <div class="strip" id="strip" role="group" aria-label="Semanas del plan"></div>
+    <div class="phases" id="phases"></div>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-tab="plan">Plan semanal</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="general">Vista general</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="tecnica">Técnica natación</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="nutri">Nutrición</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="stretch">Estiramientos</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="ritmos">Zonas y claves</button>
+  </nav>
+
+  <section id="plan">
+    <div class="wkhead">
+      <div><h2 id="wkTitle"></h2><div class="wkdates" id="wkDates"></div></div>
+      <div class="nav">
+        <button class="btn" id="prev" aria-label="Semana anterior">‹</button>
+        <button class="btn" id="hoy">Hoy</button>
+        <button class="btn" id="next" aria-label="Semana siguiente">›</button>
+      </div>
+    </div>
+    <div class="obj" id="obj"></div>
+    <ul class="days" id="days"></ul>
+    <p class="foot">Zonas Z1 a Z5 según la frecuencia cardíaca máxima (ver Zonas y claves). Abre cada día para ver su comida y estiramientos. Marca cada sesión al terminarla; se guarda en este navegador.</p>
+  </section>
+
+  <section id="general" class="guide" hidden>
+    <h2>Vista general</h2>
+    <p>Las 28 semanas de un vistazo. Toca una semana para abrirla en detalle.</p>
+    <div id="genlist"></div>
+  </section>
+
+  <section id="tecnica" class="guide" hidden>
+    <h2>Técnica de natación</h2>
+    <p>Cada viernes tiene un foco técnico que rota cada 8 semanas. Haz su ejercicio justo después del calentamiento, cuando estás fresco.</p>
+    <div class="cards">
+      <div class="card" style="--tc:var(--swim)"><h3>1. Posición del cuerpo</h3><ul><li>Cabeza neutra mirando al fondo, no al frente.</li><li>Cadera y piernas cerca de la superficie.</li><li>Ejercicio: patada en flecha.</li></ul></div>
+      <div class="card" style="--tc:var(--swim)"><h3>2. Respiración</h3><ul><li>Suelta el aire bajo el agua de forma continua.</li><li>Gira la cabeza con el cuerpo, un ojo dentro del agua.</li><li>Ejercicio: respirar cada 3 brazadas.</li></ul></div>
+      <div class="card" style="--tc:var(--swim)"><h3>3. Rotación</h3><ul><li>Hombros y cadera giran juntos en cada brazada.</li><li>Menos esfuerzo de hombro y brazada más larga.</li><li>Ejercicio: 6-1-6.</li></ul></div>
+      <div class="card" style="--tc:var(--swim)"><h3>4. Recobro</h3><ul><li>Codo alto y mano relajada al sacar el brazo.</li><li>Protege el manguito rotador.</li><li>Ejercicio: dedos arrastrados.</li></ul></div>
+      <div class="card" style="--tc:var(--swim)"><h3>5. Entrada y extensión</h3><ul><li>La mano entra a la altura del hombro, no cruza la cabeza.</li><li>Estira antes de empezar a tirar.</li><li>Ejercicio: crol con espera.</li></ul></div>
+      <div class="card" style="--tc:var(--swim)"><h3>6. Agarre</h3><ul><li>Dobla pronto el codo y empuja el agua hacia atrás con mano y antebrazo.</li><li>Ejercicios: remadas y puños cerrados.</li></ul></div>
+      <div class="card" style="--tc:var(--swim)"><h3>7. Patada</h3><ul><li>Desde la cadera, piernas largas y tobillos sueltos.</li><li>Patada pequeña y constante: en triatlón sirve sobre todo para equilibrar.</li><li>Ejercicio: patada lateral.</li></ul></div>
+      <div class="card" style="--tc:var(--swim)"><h3>8. Orientación</h3><ul><li>Levanta solo los ojos para mirar al frente y sigue la brazada.</li><li>Clave sin aguas abiertas para nadar recto el día de carrera.</li><li>Ejercicio: ojos de cocodrilo.</li></ul></div>
+    </div>
+    <h3>Consejos</h3>
+    <ul>
+      <li>Pide a alguien que te grabe un largo una vez al mes: es la forma más rápida de ver errores.</li>
+      <li>Cuenta las brazadas por largo cada tercer largo; si bajan con el mismo esfuerzo, tu técnica mejora.</li>
+      <li>Sin palas por ahora: cargan el manguito rotador. Las aletas cortas sí ayudan en los ejercicios de técnica.</li>
+      <li>Haz siempre la parte de hombro de la rutina de mañana antes de nadar (versión corta, 1 serie).</li>
+    </ul>
+  </section>
+
+  <section id="nutri" class="guide" hidden>
+    <h2>Qué comer según el día</h2>
+    <p>Cada día del plan tiene su menú concreto en el desplegable “Comida y estiramientos del día”. Aquí tienes la lógica general; la referencia es por kilo de peso corporal al día.</p>
+    <div class="cards">
+      <div class="card" style="--tc:var(--fAi)"><h3><span class="fuel f-A">Carbos altos</span></h3><ul>
+        <li>Sesiones de más de 90 min, bricks y simulacros.</li>
+        <li>6 a 8 g de carbohidratos por kg.</li>
+        <li>Durante: 30 a 50 g de carbos por hora a partir de los 60 min, como pide el plan Garmin.</li>
+      </ul></div>
+      <div class="card" style="--tc:var(--fPi)"><h3><span class="fuel f-P">Cena de carga</span></h3><ul>
+        <li>El día antes de una sesión larga.</li>
+        <li>Ración generosa de pasta, arroz o patata, con poca fibra y grasa.</li>
+      </ul></div>
+      <div class="card" style="--tc:var(--fMi)"><h3><span class="fuel f-M">Normal</span></h3><ul>
+        <li>CrossFit y sesiones de menos de 90 min.</li>
+        <li>4 a 5 g de carbos por kg, concentrados alrededor del entreno.</li>
+      </ul></div>
+      <div class="card" style="--tc:var(--fBi)"><h3><span class="fuel f-B">Descanso</span></h3><ul>
+        <li>3 a 4 g de carbos por kg.</li>
+        <li>Prioriza proteína, verdura, fruta e hidratación.</li>
+      </ul></div>
+    </div>
+
+    <h3>Antes y después de entrenar</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Momento</th><th>Objetivo</th><th>Ejemplos</th></tr></thead>
+      <tbody>
+        <tr><td>2 a 3 h antes</td><td>Comida con carbos, algo de proteína, poca grasa y fibra</td><td>Porridge de avena con plátano y miel; tostadas con tomate, aceite y jamón + fruta; arroz con pollo; pasta con atún</td></tr>
+        <tr><td>30 a 60 min antes</td><td>Snack de carbos de digestión rápida</td><td>Plátano; 2 o 3 dátiles; tortitas de arroz con mermelada o miel; yogur con miel; membrillo</td></tr>
+        <tr><td>Primeros 30 min después</td><td>Carbos + proteína para recuperar (Garmin insiste en esta ventana tras sesiones largas o fuertes)</td><td>Batido de leche o kéfir con plátano y avena + creatina; yogur griego con granola y frutos rojos; bocadillo de pavo, atún o tortilla; leche con cacao</td></tr>
+        <tr><td>Comida siguiente</td><td>Plato completo</td><td>Arroz o pasta con salmón, pollo o ternera y verdura; patata o boniato con huevos; lentejas con arroz</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Según el tipo de sesión</h3>
+    <ul>
+      <li>CrossFit: antes, tostada con crema de cacahuete y plátano. Después, más proteína (25 a 40 g): huevos, yogur griego, pollo, atún.</li>
+      <li>Natación temprano: plátano o un par de dátiles con café. Después, desayuno completo con avena o pan, huevos y fruta.</li>
+      <li>Carrera de calidad (martes): comida ligera con carbos 2 h antes. Después, batido o bocadillo y cena con arroz o pasta.</li>
+      <li>Rodillo largo, bricks y simulacros: desayuno con carbos 2 a 3 h antes; durante, isotónico + dátiles o un gel cada 40 a 45 min; después, batido en 30 min y comida con plato de pasta o arroz.</li>
+      <li>Tirada larga: igual que el rodillo largo; en el rodaje de 70 min lleva 2 geles (minutos 20 y 40) como propone Garmin.</li>
+    </ul>
+
+    <h3>Creatina</h3>
+    <ul>
+      <li>3 a 5 g al día, todos los días. No necesitas fase de carga.</li>
+      <li>Días de entreno: con el batido o la comida de después, junto a carbos y proteína.</li>
+      <li>Días de descanso: con cualquier comida.</li>
+      <li>Bebe agua de forma constante; la creatina retiene algo de agua en el músculo.</li>
+    </ul>
+
+    <h3>Tu despensa de triatleta</h3>
+    <div class="cards">
+      <div class="card" style="--tc:var(--race)"><h3>Energía</h3><ul>
+        <li>Avena, arroz, pasta, patata, boniato, cuscús, quinoa, pan de calidad.</li>
+        <li>Plátano, dátiles, pasas, miel, membrillo.</li>
+        <li>Legumbres, mejor lejos del entreno por la fibra.</li>
+      </ul></div>
+      <div class="card" style="--tc:var(--run)"><h3>Recuperación</h3><ul>
+        <li>Huevos, pollo, pavo, ternera magra.</li>
+        <li>Salmón, sardinas, caballa, atún.</li>
+        <li>Yogur griego, kéfir, queso fresco batido.</li>
+      </ul></div>
+      <div class="card" style="--tc:var(--bike)"><h3>Rendimiento y salud</h3><ul>
+        <li>Remolacha y hojas verdes: mejoran la eficiencia en resistencia.</li>
+        <li>Frutos rojos, cerezas, naranja, kiwi.</li>
+        <li>Aceite de oliva virgen extra, aguacate, frutos secos, cacao puro.</li>
+        <li>Carne roja o mejillones 1 a 2 veces por semana: hierro.</li>
+      </ul></div>
+      <div class="card" style="--tc:var(--swim)"><h3>Hidratación</h3><ul>
+        <li>Agua durante todo el día; orina clara como referencia.</li>
+        <li>Sales o isotónico en rodillo y sesiones largas: en interior se suda más.</li>
+      </ul></div>
+    </div>
+
+    <h3>Semana y día de carrera</h3>
+    <ul>
+      <li>Jueves y viernes: sube a 7 a 8 g de carbos por kg.</li>
+      <li>Sábado: comidas sencillas y cena temprana.</li>
+      <li>Domingo: desayuno 3 h antes (1 a 2 g de carbos por kg), gel 15 min antes de la salida.</li>
+      <li>En bici: 40 a 60 g de carbos por hora y bebe cada 15 min. En carrera: un gel hacia el km 4 o 5.</li>
+      <li>Nada nuevo el día de carrera: todo se ensaya en bricks y simulacros.</li>
+    </ul>
+  </section>
+
+  <section id="stretch" class="guide" hidden>
+    <h2>Estiramientos clave</h2>
+    <p>La rutina concreta de cada día, con tiempos y repeticiones, está en el desplegable de cada sesión del plan.</p>
+    <ul>
+      <li>Antes: 5 a 10 min de movilidad dinámica (balanceos de pierna, zancadas con rotación, círculos de brazos, skipping suave). Garmin lo pide antes de cada carrera.</li>
+      <li>Después: estiramientos estáticos de 30 a 45 s por lado, 2 rondas (5 a 10 min).</li>
+      <li>Días libres: estiramiento suave, yoga o masaje, como recomienda Garmin.</li>
+    </ul>
+    <div class="cards">
+      <div class="card" style="--tc:var(--run)"><h3>Carrera</h3><ul>
+        <li>Gemelo con pierna recta y sóleo con rodilla flexionada.</li>
+        <li>Isquiotibiales y cuádriceps.</li>
+        <li>Flexor de cadera en zancada con rodilla apoyada.</li>
+        <li>Rodillo: gemelo, cuádriceps y cara externa del muslo.</li>
+      </ul></div>
+      <div class="card" style="--tc:var(--bike)"><h3>Bici</h3><ul>
+        <li>Flexor de cadera y psoas: el más importante.</li>
+        <li>Cuádriceps y glúteo en figura 4.</li>
+        <li>Pectoral en el marco de una puerta.</li>
+        <li>Extensión torácica sobre rodillo y cuello.</li>
+      </ul></div>
+      <div class="card" style="--tc:var(--swim)"><h3>Natación</h3><ul>
+        <li>Dorsal: manos en la pared, cadera atrás.</li>
+        <li>Hombro posterior, pectoral y tríceps.</li>
+        <li>Rotación torácica (libro abierto).</li>
+        <li>Tobillos sentado sobre los talones.</li>
+      </ul></div>
+      <div class="card" style="--tc:var(--cf)"><h3>CrossFit</h3><ul>
+        <li>Cadera 90/90.</li>
+        <li>Tobillo: rodilla a la pared.</li>
+        <li>Hombros con banda elástica.</li>
+      </ul></div>
+    </div>
+    <h3>Señales para parar</h3>
+    <ul>
+      <li>Dolor punzante o localizado que aumenta al correr, o que dura más de 3 días.</li>
+      <li>Cambia carrera por bici o natación (o aquajogging, como sugiere Garmin) y consulta a un fisio.</li>
+    </ul>
+  </section>
+
+  <section id="ritmos" class="guide" hidden>
+    <h2>Zonas de intensidad (Garmin)</h2>
+    <p>Se miden por % de frecuencia cardíaca máxima. Los ritmos de carrera son una estimación con tus datos actuales.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Zona</th><th>% FC máx</th><th>Carrera</th><th>Bici</th><th>Cómo se siente</th></tr></thead>
+      <tbody>
+        <tr><td>Z1 suave</td><td>50 a 60 %</td><td>7:15 a 7:45/km</td><td>20 a 22 km/h</td><td>Muy cómodo, base de todo</td></tr>
+        <tr><td>Z2 continuo</td><td>60 a 70 %</td><td>6:45 a 7:15/km</td><td>22 a 25 km/h</td><td>Puedes conversar</td></tr>
+        <tr><td>Z3 ritmo</td><td>70 a 80 %</td><td>6:00 a 6:30/km</td><td>25 a 28 km/h</td><td>Ritmo de carrera, hablar cuesta</td></tr>
+        <tr><td>Z4 fuerte</td><td>80 a 90 %</td><td>5:30 a 5:50/km</td><td>28 a 31 km/h</td><td>Duro, frases cortas</td></tr>
+        <tr><td>Z5 máximo</td><td>90 a 100 %</td><td>Menos de 5:20/km</td><td>Más de 31 km/h</td><td>Solo de 1 a 8 min</td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li>FC máxima: usa la más alta que hayas visto en un WOD o test; si no, 220 menos tu edad como aproximación.</li>
+      <li>En bici la FC suele salir 5 a 10 pulsaciones más baja que corriendo para el mismo esfuerzo.</li>
+      <li>Natación: Z1 hacia 3:10/100 m, Z2 hacia 3:00/100 m, Z3 (ritmo de carrera) 2:45 a 2:55/100 m.</li>
+      <li>Velocidades de bici: estimadas para llano y para un rodillo que muestre km/h. Cada rodillo marca distinto, así que si la velocidad no cuadra con la sensación, manda la FC de la zona.</li>
+      <li>Desarrollo duro: más resistencia o un piñón más grande manteniendo la velocidad indicada; trabaja la fuerza en bici.</li>
+      <li>Objetivo de carrera: 40 km a 23 a 26 km/h, entre 1 h 35 y 1 h 45 min.</li>
+    </ul>
+
+    <h3>Tests para medir tu progreso</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Test</th><th>Semanas</th></tr></thead>
+      <tbody>
+        <tr><td>1.000 m natación</td><td>S7</td></tr>
+        <tr><td>3 km carrera contrarreloj</td><td>S12, S20 y S25</td></tr>
+        <tr><td>400 m natación contrarreloj</td><td>S12, S20 y S24</td></tr>
+        <tr><td>16 km bici contrarreloj</td><td>S21 y S24</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Cómo se ha adaptado el plan Garmin</h3>
+    <ul>
+      <li>S1 a S16: pretemporada y base con el mismo tipo de sesiones (suave, técnica, continua, incremento, fartlek) para llegar con margen a la semana 1 de Garmin.</li>
+      <li>S17 a S28: las 12 semanas Garmin, movidas a tu estructura: CrossFit o fuerza lunes y jueves, martes combinado (carrera, bici o ambas), viernes solo natación, sábado largo (bici, carrera o ambas) y descanso miércoles y domingo.</li>
+      <li>Garmin propone 2 o 3 nataciones por semana; aquí queda una, la más importante de cada semana. Si algún día te sobra tiempo, una 2ª natación suave es la mejor sesión extra que puedes añadir.</li>
+      <li>Las sesiones de domingo de Garmin pasan al martes o al sábado.</li>
+      <li>Fuerza 3 días por semana: A el lunes (rodilla), B el jueves (cadera) y C el viernes tras nadar (estabilidad). Las tres trabajan cadena anterior y posterior.</li>
+      <li>Cada mañana de lunes a sábado: rutina de rodillas y hombro de 14 min.</li>
+      <li>La sesión de aguas abiertas se cambia por una continua en piscina mirando al frente.</li>
+      <li>Semanas de pruebas y descarga: S4, S8, S12, S20 (Garmin 4) y S24 (Garmin 8).</li>
+    </ul>
+
+    <h3>Claves</h3>
+    <ul>
+      <li>Constancia: una sesión corta es mejor que ninguna.</li>
+      <li>Zapatillas: si tienen más de un año o mucho uso, cámbialas ya.</li>
+      <li>Rodillo: ventilador, hidratación y una buena posición; un ajuste de bici (bike fit) es una inversión que se nota.</li>
+      <li>Bici de carretera: intenta tenerla desde Semana Santa (S21) y reserva la revisión en S26.</li>
+      <li>Cinta: 1 % de inclinación para parecerse a correr fuera.</li>
+      <li>Piscina: mira al frente cada 6 a 8 brazadas, cuenta brazadas cada tercer largo y prueba el neopreno si la carrera lo permite.</li>
+      <li>Diario: apunta sensaciones y tiempos de los tests.</li>
+      <li>Carrera: ritmo uniforme o algo más rápido en la segunda mitad de cada segmento; la FC saldrá más alta por la adrenalina.</li>
+      <li>Tiempo estimado: 3 h 20 a 3 h 40 min. Revisa los tiempos de corte del reglamento.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(function(){
+  var START = new Date(2026,10,2);
+  var RACE = new Date(2027,4,16);
+  var DAYN = ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+  var MON = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  var PH = {
+    P0:{n:'Pretemporada',c:'var(--p1)',lt:true},
+    P1:{n:'Base previa',c:'var(--p2)'},
+    G1:{n:'Garmin 1: base',c:'var(--p3)'},
+    G2:{n:'Garmin 2: resistencia',c:'var(--p4)'},
+    G3:{n:'Garmin 3: específico',c:'var(--p5)',lt:true}
+  };
+  var SER = {
+    P0:'3 series, deja 2 repeticiones en reserva',
+    P1:'4 series, deja 2 repeticiones en reserva',
+    G1:'3 a 4 series con cargas altas y buena técnica, sin llegar al fallo',
+    G2:'3 a 4 series con cargas altas y buena técnica, sin llegar al fallo',
+    G3:'2 a 3 series con cargas moderadas, sin fallo ni agujetas'
+  };
+  var CF = {}; ['P0','P1','G1','G2','G3'].forEach(function(p){ CF[p]=SER[p]; });
+  var CFT='Fuerza suave: 2 series ligeras centradas en la técnica (semana de pruebas)';
+  var KIND = {run:'Carrera',bike:'Bici (rodillo)',swim:'Natación',brick:'Brick bici + carrera',cf:'Fuerza',rest:'Día libre',mob:'Movilidad',race:'Día de carrera'};
+  var TC = {run:'var(--run)',bike:'var(--bike)',swim:'var(--swim)',brick:'var(--bike)',cf:'var(--cf)',rest:'var(--rest)',mob:'var(--cf)',race:'var(--race)'};
+  var FUEL = {A:'Carbos altos',M:'Normal',B:'Descanso',P:'Cena de carga',R:'Carrera'};
+  function s(t,x,f,e){var a=[t,x,f||'M']; if(e) a[3]=e; return a;}
+  function r(x,f,e){return s('run',x,f,e);} function b(x,f,e){return s('bike',x,f,e);}
+  function w(x,f,e){return s('swim',x,f,e);} function k(x,f,e){return s('brick',x,f||'A',e);}
+  function W2(x){return ['swim',x];} function B2(x){return ['bike',x];} function R2(x){return ['run',x];}
+  var REST_W = s('rest','Día libre. Opcional: rutina de movilidad de 20 min','B');
+  var REST_S = s('rest','Día libre: descanso total, paseo o movilidad suave','B');
+
+  // Sesiones tipo (formato Garmin, bici en km/h)
+  var TEC08='Natación técnica .8: 200 libre y espalda Z1; 3x(25 m patada, 50 m técnica, 75 m nado) Z1 +20 s; 150 tirón';
+  var TEC10='Natación técnica 1.0: 200 libre y espalda Z1; 4x(25 m patada, 50 m técnica, 75 m nado) +20 s; 200 tirón';
+  var TEC12='Natación técnica 1.2: 300 libre y espalda Z1; 5x(25 m patada, 50 m técnica, 75 m nado) Z1 +20 s; 150 tirón. Trabaja recobro y agarre';
+  var SUA10='Natación suave 1.0: 200 libre y espalda Z1; 3x200 tirón Z1 +20 s trabajando el agarre anticipado; 200 crol y patada';
+  var SUA14='Natación suave 1.4: 200 libre y espalda Z1; 5x200 tirón Z1 +20 s (agarre anticipado); 200 crol y patada';
+  var SUA16='Natación suave 1.6: 200 Z1; 4x300 tirón Z1 +30 s; 200 crol y patada';
+  var SUA18='Natación suave 1.8: 200 libre y espalda Z1; 6x200 tirón Z1 +20 s (agarre anticipado); 200 crol y patada';
+  var SUA19='Natación suave 1.9: 200 libre y espalda Z1; 5x300 tirón Z1 +30 s (agarre anticipado); 200 crol y patada';
+  var MAX12='Natación máximo 1.2: 200 Z1 con espalda; 2x50 patada +10 s; 4x50 (25 m Z5 + 25 m Z1) +30 s; 100 Z1; 400 Z3; 200 Z1';
+  var TEST400='Natación continua 1.3 con test: 300 Z1 con espalda; 4x50 +15 s subiendo Z1, Z2, Z3, Z4; 50 Z1; 400 m contrarreloj (apunta tiempo y FC); 4x25 patada Z2 +10 s; 150 Z1';
+  var TEST3K='Carrera de prueba 40: 5 min Z1, 3 min Z2, 2 min Z3, 5 min Z1; 3 km contrarreloj (apunta tiempo y FC); 10 min Z1. Superficie plana o cinta, siempre el mismo sitio';
+  var TEST16='Bici de prueba 60: 5 min Z1 (20 a 22 km/h), 5 min Z2 (22 a 25 km/h), 5 min Z3 (25 a 28 km/h), 5 min Z1; 16 km contrarreloj (apunta tiempo, velocidad media y FC); 10 min Z1';
+  var CONT60='Bici continua 60: 5 min Z1 (20 a 22 km/h); 4x(3 min a una pierna a 18 a 20 km/h alternando cada 30 s, 8 min Z2 a 22 a 25 km/h con desarrollo duro, 2 min Z1); 3 min suave';
+  var SPR60='Bici suave 60 con sprints: 10 min Z1 (20 a 22 km/h); 5x(15 s Z5 a más de 31 km/h + 4 min 45 s Z1); 5 min Z1';
+  var Z1='Z1 (20 a 22 km/h)', Z2='Z2 (22 a 25 km/h)', Z3='Z3 (25 a 28 km/h)', Z4='Z4 (28 a 31 km/h)', Z5='Z5 (más de 31 km/h)';
+
+  var W = [
+  // PRETEMPORADA
+  {p:'P0',o:'Arrancar con sesiones suaves para retomar bici y carrera.',d:{
+    0:s('cf','Fuerza A (o CrossFit): toma de contacto con cargas cómodas (el plan arranca mañana)'),
+    1:r('Trote suave 25: 5 a 10 min de movilidad + 25 min Z1 a Z2. Termina con 5 min de estiramiento','M',B2('Bici suave 20 '+Z1+' en rodillo, justo después o más tarde')),
+    4:w(SUA10),
+    5:b('Bici suave 45: 5 min muy suave, 35 min '+Z1+', 5 min muy suave')}},
+  {p:'P0',o:'Sumar minutos sin intensidad.',d:{
+    1:r('Rodaje 35 Z1 a Z2 + 4 progresivos de 20 s'),
+    4:w(TEC10),
+    5:k('Brick suave: bici 50 '+Z1+' + trote suave 10 Z1 nada más bajarte','M')}},
+  {p:'P0',o:'Primer toque de ritmo y ejercicios de pedaleo a una pierna.',d:{
+    1:r('Carrera técnica 30: 10 min Z1; 6x(1 min Z3 + 1 min Z1); 8 min Z1. Cadencia alta, cuerpo erguido','M',B2('Bici suave 30 '+Z1)),
+    4:w('Natación continua 1.2: 200 Z1 con espalda; 2x50 patada Z1 +10 s; 4x150 Z2 +20 s; 200 Z1. Cuenta brazadas cada tercer largo'),
+    5:k('Brick: bici continua 50 (6 min '+Z1+'; 3x(3 min a una pierna a 18 a 20 km/h alternando cada 30 s, 8 min Z2 a 22 a 25 km/h con desarrollo duro, 2 min Z1); 5 min suave) + trote suave 15 Z1','M')}},
+  {p:'P0',k:'d',o:'Descarga: asimilar las 3 primeras semanas.',d:{
+    1:r('Trote suave 30 Z1'),
+    4:w(TEC10),
+    5:b('Bici suave 50: 40 min '+Z1+' entre calentamiento y vuelta a la calma')}},
+  {p:'P0',o:'Primer rodaje largo y bici de 75 min.',d:{
+    1:r('Rodaje largo 45 Z1'),
+    4:w(SUA14),
+    5:k('Brick: bici larga 75 (2x(30 min '+Z1+' + 7 min Z2 a 22 a 25 km/h con desarrollo duro)) + trote suave 15 Z1')}},
+  {p:'P0',o:'Martes combinado de carrera y bici.',d:{
+    1:r('Carrera técnica 35: 10 min Z1; 8x(1 min Z3 + 1 min Z1); 9 min Z1','M',B2('Bici continua 45: 5 min '+Z1+'; 3x(3 min a una pierna, 8 min Z2 con desarrollo duro, 2 min Z1); 1 min suave')),
+    4:w('Natación continua 1.5: 200 Z1 con espalda; 2x50 patada +10 s; 5x200 Z2 +20 s; 200 Z1'),
+    5:k('Brick: bici larga 75 '+Z1+' con 3x5 min '+Z2+' + trote suave 20 Z1')}},
+  {p:'P0',o:'Test de natación: cronometra 1.000 m para ver tu punto de partida.',d:{
+    1:r('Rodaje largo 50 Z1'),
+    4:w('Natación test 1.6: 300 Z1; 4x50 +15 s subiendo Z1 a Z4; 1.000 m contrarreloj (apunta tiempo); 200 Z1'),
+    5:k('Bici larga 90: 2x(35 min '+Z1+' + 10 min '+Z2+') + trote suave 10 al bajarte')}},
+  {p:'P0',k:'d',o:'Semana de Navidad: descarga y días flexibles.',d:{
+    1:r('Trote suave 30 Z1','M',B2('Bici suave 30 '+Z1)),
+    3:s('cf','Fuerza B (Nochebuena): opcional o libre'),
+    4:s('rest','Navidad: día libre. Si tu piscina abre el sábado, nada 1.000 m suaves antes del brick','B'),
+    5:k('Brick suave: bici 50 '+Z1+' + trote 20 Z1','M')}},
+  // BASE PREVIA
+  {p:'P1',o:'Fin de año: mantener sin agobio.',d:{
+    1:r('Rodaje 45 Z1 + 6 progresivos de 20 s','M',B2('Bici suave 30 '+Z1)),
+    4:s('rest','Año Nuevo: día libre. Si tu piscina abre el sábado, natación continua 1.4: 200 Z1; 4x200 Z2 +20 s; 200 Z1','B'),
+    5:k('Brick: bici continua 70 (5 min '+Z1+'; 4x(3 min a una pierna, 8 min Z2 con desarrollo duro, 2 min Z1); 5 min suave) + trote suave 15 Z1','M')}},
+  {p:'P1',o:'Primer fartlek. El miércoles es Reyes y coincide con tu día libre.',d:{
+    1:r('Carrera fartlek 40: 5 min Z1, 4 min Z2, 3 min Z3, 2 min recuperación; 4x(2 min Z3, 1 min Z1, 1 min Z4, 1 min Z1); 6 min Z1','M',B2('Bici suave 30 '+Z1)),
+    4:w(SUA16),
+    5:k('Brick: bici suave 60 (10 min muy suave, 45 min '+Z1+', 5 min suave) + trote suave 20 Z1 nada más bajarte','M')}},
+  {p:'P1',o:'Más volumen en bici con bloques en Z2.',d:{
+    1:r('Rodaje largo 50 Z1'),
+    4:w('Natación continua 1.7: 200 Z1 con espalda; 2x50 patada +10 s; 3x400 Z2 +30 s; 200 Z1'),
+    5:k('Bici larga 90: 2x(35 min '+Z1+' + 10 min '+Z2+') + trote suave 10 al bajarte. Toma 30 a 50 g de carbos por hora')}},
+  {p:'P1',k:'d',o:'Semana de pruebas y descarga: apunta tiempos de 3 km y 400 m para comparar en marzo y abril.',d:{
+    1:r(TEST3K),
+    4:w(TEST400),
+    5:b('Bici suave 60 '+Z1)}},
+  {p:'P1',o:'Construir resistencia: bici de 100 min.',d:{
+    1:r('Incremento de carrera 40: 15 min Z1, 12 min Z2, 8 min Z3, 5 min Z1','M',B2('Bici suave 30 '+Z1)),
+    4:w('Natación continua 1.8: 200 Z1 con espalda; 2x50 patada +10 s; 2x600 Z2 +60 s; 200 Z1. Mira al frente cada 6 a 8 brazadas'),
+    5:k('Bici larga 100: 2x(40 min '+Z1+' + 10 min '+Z2+') + trote suave 15 Z1 al bajarte')}},
+  {p:'P1',o:'Cambio de orden: el martes manda la bici y el sábado la carrera.',d:{
+    1:b(CONT60,'M',R2('Trote suave 20 Z1 nada más bajarte')),
+    4:w('Natación ritmo 1.8: 200 libre y espalda Z1; 2x50 técnica +10 s; 4x50 +15 s subiendo Z1 a Z4; 3x300 Z3 +30 s; 200 Z1'),
+    5:r('Rodaje largo 55 Z1','M',B2('Bici suave 30 '+Z1+' para soltar piernas, después o por la tarde'))}},
+  {p:'P1',o:'Semana de más volumen antes de empezar el bloque Garmin.',d:{
+    1:r('Carrera fartlek 45: 5 min Z1, 4 min Z2, 3 min Z3, 2 min recuperación; 5x(2 min Z3, 1 min Z1, 1 min Z4, 1 min Z1); 6 min Z1','M',B2('Bici suave 30 '+Z1)),
+    4:w('Natación continua 2.0: 200 Z1 con espalda; 2x50 patada +10 s; 2x700 Z2 +60 s; 200 Z1'),
+    5:k('Bici larga 110: 2x(40 min '+Z1+' + 15 min '+Z2+') + trote suave 15 Z1 al bajarte')}},
+  {p:'P1',o:'Cierre de la base: rodaje largo y brick.',d:{
+    1:r('Rodaje largo 55 Z1'),
+    4:w(SUA18),
+    5:k('Brick: bici continua 75 (4x(3 min a una pierna, 10 min Z2 con desarrollo duro, 2 min Z1)) + trote suave 20 Z1')}},
+  // GARMIN FASE 1
+  {p:'G1',g:1,k:'d',o:'Garmin semana 1. Semana suave de transición tras la base: acostúmbrate a la estructura del programa.',d:{
+    1:r('Trote suave 20 Z1. Antes 5 a 10 min de movilidad, después 5 min de estiramiento','M',B2('Bici suave 50: 5 min muy suave, 40 min '+Z1+', 5 min muy suave')),
+    4:w(SUA10+'. Trabaja recobro y agarre'),
+    5:k('Brick: bici suave 40 (5 min muy suave, 30 min '+Z1+', 5 min muy suave) + trote suave 20 Z1 con zancada corta y rápida','M')}},
+  {p:'G1',g:2,o:'Garmin semana 2: base de resistencia.',d:{
+    1:r('Rodaje largo 45 Z1, intensidad constante','M',B2('Bici continua 50: 6 min '+Z1+'; 3x(3 min a una pierna, 8 min Z2 con desarrollo duro, 2 min Z1); 5 min suave')),
+    4:w('Natación continua 1.3: 200 Z1 con espalda; 2x50 patada Z1 +10 s; 4x200 Z2 +20 s; 200 Z1. Cuenta brazadas cada tercer largo'),
+    5:k('Bici larga 90: 2x(35 min '+Z1+' + 10 min '+Z2+'), sin levantarte del sillín + trote suave 10 al bajarte. 30 a 50 g de carbos por hora')}},
+  {p:'G1',g:3,o:'Garmin semana 3: natación simulando aguas abiertas y brick de 90 min.',d:{
+    1:r('Carrera técnica 30: 10 min Z1; 6x(1 min Z3 + 1 min Z1); 8 min Z1. Rodillas arriba y cuerpo erguido','M',B2(CONT60)),
+    4:w('Natación continua 40 min (sustituye a aguas abiertas): 5 min Z1; 3x(8 min Z2 con respiración bilateral, mirando al frente cada 6 brazadas + 2 min de recuperación); 5 min Z1 patada y nado'),
+    5:k('Brick: bici suave 60 (5 min muy suave, 50 min '+Z1+', 5 min muy suave) + trote suave 30 Z1. Hidrátate durante la sesión')}},
+  {p:'G1',g:4,k:'d',o:'Garmin semana 4: pruebas y recuperación. Compara con los tests de S12.',d:{
+    0:s('cf','Fuerza A suave: 2 series ligeras centradas en la técnica (semana de pruebas)'),
+    1:r(TEST3K),
+    2:s('rest','Día libre: estiramiento suave o yoga. Lleva la bici a revisión si la vas a usar','B'),
+    4:w(TEST400),
+    5:b('Bici suave 70: 5 min muy suave, 60 min '+Z1+', 5 min muy suave')}},
+  // GARMIN FASE 2
+  {p:'G2',g:5,o:'Garmin semana 5, Semana Santa. Bici de 2 h 30 min: si consigues bici de carretera, es la semana para salir fuera.',d:{
+    1:r('Rodaje largo 60 Z1, ritmo constante'),
+    3:b(TEST16+'. Jueves Santo: sustituye al CrossFit'),
+    4:w('Natación continua 2.0: 3x100 Z1 +10 s combinando patada, tirón y nado; 4x400 Z2 +30 s; 200 libre y espalda Z1. Si la piscina cierra por Viernes Santo, pásala al jueves'),
+    5:b('Bici larga 150: 2x(55 min '+Z1+' + 20 min '+Z2+'). En carretera si puedes, si no en rodillo. Termina con algo dulce','A')}},
+  {p:'G2',g:6,o:'Garmin semana 6, mitad del programa: natación a ritmo de carrera y brick a ritmo el sábado.',d:{
+    1:b('Bici con cuestas 60: 2x(20 min '+Z1+' + 10 min Z2 con desarrollo duro, como si subieras un puerto)','M',R2('Trote suave 30 Z1 al bajarte, trabajando la técnica')),
+    4:w('Natación ritmo 2.2: 200 libre y espalda Z1; 2x50 técnica +10 s; 4x50 +15 s subiendo Z1 a Z4; 1.500 m Z3 +30 s; 200 Z1. Visualízate en la carrera'),
+    5:k('Brick: bici ritmo 80 (10 min '+Z1+', 10 min '+Z2+', 5 min '+Z3+', 5 min Z1, 40 min '+Z3+', 10 min Z1) + carrera ritmo 30 (20 min Z3 + 10 min Z1)')}},
+  {p:'G2',g:7,o:'Garmin semana 7: rodaje largo con geles el martes y bici de 90 el sábado.',d:{
+    1:r('Rodaje largo 70 Z1. Lleva 2 geles: uno en el minuto 20 y otro en el 40','A'),
+    4:w('Natación ritmo 2.1: 200 libre y espalda Z1; 2x50 técnica +10 s; 4x50 +15 s subiendo Z1 a Z4; 5x300 Z3 +30 s (busca tu ritmo objetivo); 200 Z1'),
+    5:k('Bici con cuestas 90: 3x(20 min '+Z1+' + 10 min Z2 con desarrollo duro) + trote suave 15 Z1. Hidrátate y come durante')}},
+  {p:'G2',g:8,k:'d',o:'Garmin semana 8: pruebas y recuperación. Compara con S20 y S21.',d:{
+    0:s('cf','Fuerza A suave: 2 series ligeras centradas en la técnica (semana de pruebas)'),
+    1:r('Rodaje largo 60 Z1: rodillas arriba, zancada corta y cuerpo erguido. Si te duelen las piernas, 40 min de aquajogging'),
+    3:s('cf','Fuerza B suave: 2 series ligeras centradas en la técnica (semana de pruebas)'),
+    4:w(TEST400+'. Compara con S20'),
+    5:b(TEST16+'. Mismo sitio y rodillo que en S21')}},
+  // GARMIN FASE 3
+  {p:'G3',g:9,o:'Garmin semana 9: sesiones más cortas e intensas. Simulacro de carrera el sábado con tu equipación.',d:{
+    1:r(TEST3K+'. Usa las zapatillas (y calcetines o no) que llevarás en carrera','M',B2('Bici suave 30 '+Z1+' con 3 sprints de 15 s '+Z5)),
+    4:w('Natación ritmo 2.2: 200 libre y espalda Z1; 2x50 técnica +10 s; 4x50 +15 s subiendo Z1 a Z4; 1.500 m Z3 +30 s; 200 Z1'),
+    5:k('Simulacro: bici ritmo 70 (5 min Z1, 5 min Z2, 5 min Z3, 5 min Z1 + 30 km '+Z3+') + carrera ritmo 45 (7 km Z3 + 10 min Z1). Ensaya material, transición y nutrición')}},
+  {p:'G3',g:10,o:'Garmin semana 10: última semana con volumen. Reserva ya la revisión de la bici.',d:{
+    1:r('Incremento de carrera 40: 15 min Z1, 12 min Z2, 8 min Z3, 5 min Z1. Termina con 10 min de estiramiento','M',B2(SPR60)),
+    4:w('Natación continua 2.3: 200 Z1 con espalda; 2x50 patada +10 s; 1.800 m Z2 continuos; 200 Z1. Prueba el neopreno si la carrera lo permite'),
+    5:k('Bici larga 120: 2x(45 min '+Z1+' + 15 min '+Z2+') + trote suave 20 Z1 al bajarte. 30 a 50 g de carbos por hora')}},
+  {p:'G3',g:11,o:'Garmin semana 11: el trabajo duro está hecho. Empieza a visualizar la carrera.',d:{
+    0:s('cf','Fuerza A ligera: 2 series al 60 %, técnica, sin cargas altas de pierna'),
+    1:b('Bici fuerte 40: 15 min progresivos de Z1 a Z3; 3x(3 min '+Z4+', 2 min Z1, 30 s '+Z5+', 2 min Z1); 5 min Z1','M',R2('Carrera fartlek 25: 5 min Z1; 4x(2 min Z3, 1 min Z1, 1 min Z4, 1 min Z1). Deja que la velocidad salga sola')),
+    3:s('cf','Fuerza B muy ligera (2 series) o movilidad 30 min'),
+    4:w('Natación ritmo 1.6: 200 libre y espalda Z1; 2x50 técnica +10 s; 4x50 +15 s subiendo Z1 a Z4; 800 m Z3 +30 s; 200 Z1. Con neopreno si vas a competir con él'),
+    5:k('Brick corto: bici ritmo 50 (20 min progresivos de Z1 a Z3 + 30 min '+Z3+') + carrera ritmo 30: 2x(10 min Z3 + 5 min Z1). Con la equipación de carrera','M'),
+    6:s('rest','Día libre: visualiza la carrera','B')}},
+  {p:'G3',g:12,race:true,o:'Garmin semana 12: semana de carrera. Frescura, descanso y carbohidratos.',d:{
+    0:s('mob','Movilidad y estiramientos 30 min (sin CrossFit esta semana)'),
+    1:b('Bici fuerte 30: 3 min Z1, 3 min Z2, 5 min Z3, 3 min Z1; 2x(2 min '+Z4+', 1 min Z1, 30 s '+Z5+', 2 min Z1); 5 min Z1','M',R2('Subir ritmo de carrera 20: 5 min Z1; 5x(30 s Z4 + 1 min 30 s Z2); 5 min Z1. Por la noche escribe tu plan horario desde la tarde anterior hasta la salida')),
+    2:s('rest','Día libre: estiramientos suaves','B'),
+    3:s('rest','Día libre: prepara la bolsa con repuestos (gafas, cordones, cámara y cubierta). Empieza a subir carbohidratos','A'),
+    4:w('Natación suave .8: 200 Z1, 200 Z2, 200 Z3 (+20 s); 4x25 Z4; 100 libre y espalda Z1','A'),
+    5:k('Activación: bici suave 20 '+Z2+' comprobando marchas y frenos + trote suelto 10 Z1. Recoge dorsal, relájate por la tarde y cena temprano','A'),
+    6:s('race','¡Carrera! 1,5 km natación + 40 km bici + 10 km carrera. Llega con tiempo y disfrútala','R')}}
+  ];
+
+  W.forEach(function(wk){
+    var days=[];
+    for(var j=0;j<7;j++){
+      var d = wk.d[j];
+      if(!d){ d = j===0 ? s('cf','Fuerza A (o CrossFit): '+SER[wk.p]) : (j===3 ? s('cf','Fuerza B (o CrossFit): '+SER[wk.p]) : (j===6 ? REST_S : REST_W)); }
+      days.push(d.slice());
+    }
+    if(days[5][2]==='A' && days[4][2]==='M') days[4][2]='P';
+    wk.days=days;
+  });
+  var TECH=[
+    ['posición del cuerpo','patada en flecha, 4x25'],
+    ['respiración','4x25 respirando cada 3 brazadas y soltando el aire bajo el agua'],
+    ['rotación','6-1-6, 4x25'],
+    ['recobro','dedos arrastrados, 4x25'],
+    ['entrada y extensión','crol con espera, 4x50'],
+    ['agarre','remadas 2x25 + puños cerrados 2x25'],
+    ['patada','patada lateral con un brazo estirado, 4x25'],
+    ['orientación','ojos de cocodrilo cada 6 brazadas, 4x50']
+  ];
+  var nSwim=0;
+  W.forEach(function(wk,i){
+    var f=wk.days[4];
+    if(f[0]==='swim'){
+      var t=TECH[nSwim%TECH.length]; nSwim++;
+      f[1]+='. Foco técnico: '+t[0]+' (ejercicio: '+t[1]+', tras el calentamiento)';
+      if(i<26 && !f[3]) f[3]=['cf','Fuerza C (o CrossFit suave), después de nadar o por la tarde, 25 a 30 min: estabilidad y unilateral con peso corporal o cargas ligeras, '+(wk.k==='d'?'2 series':'3 series')+' sin fallo'];
+    }
+  });
+
+  // ---------- Comida por día ----------
+  function pick(a,v){ return a[v % a.length]; }
+  var M = {
+    desA:['Porridge de avena con plátano, miel y crema de cacahuete','Tostadas con tomate, aceite y jamón + zumo de naranja + yogur','Pan con miel y plátano + 2 huevos revueltos + café con leche'],
+    desM:['Tostadas con aceite y tomate + 2 huevos + fruta','Yogur griego con avena, fruta y nueces','Pan con aguacate y pavo + kiwi + café con leche'],
+    desB:['Yogur griego con frutos rojos y nueces','Tortilla francesa con pan integral + fruta','Kéfir con fruta y un puñado de almendras'],
+    pre:{
+      run:['1 a 2 h antes: tostada con miel y plátano','1 a 2 h antes: yogur con miel y un puñado de avena','1 a 2 h antes: tortitas de arroz con mermelada y plátano'],
+      swim:['30 a 60 min antes: plátano o 2 dátiles + café','30 a 60 min antes: yogur con miel','30 a 60 min antes: tortita de arroz con mermelada'],
+      cf:['1 h antes: tostada con crema de cacahuete y plátano','1 h antes: yogur griego con fruta y miel','1 h antes: pan con pavo y una fruta'],
+      bike:['1 h antes: plátano + tortitas de arroz con miel','1 h antes: yogur con miel y avena','1 h antes: 2 o 3 dátiles + café'],
+      bikeA:['2 a 3 h antes: porridge de avena con plátano y miel; 30 min antes, 2 dátiles','2 a 3 h antes: tostadas con tomate y jamón + zumo; 30 min antes, plátano','2 a 3 h antes: arroz con leche casero o pan con miel; 30 min antes, membrillo']
+    },
+    dur:'Durante: bidón de isotónico + dátiles o un gel cada 40 a 45 min (30 a 50 g de carbos por hora). Bebe cada 15 min',
+    durRun:'Durante: 2 geles (minutos 20 y 40) y agua',
+    postCF:['Batido de leche o kéfir + plátano + cacao','Yogur griego con frutos secos y miel','Tortilla de 2 o 3 huevos con pan'],
+    postM:['Batido de leche con plátano y avena','Yogur griego con granola y frutos rojos','Bocadillo de pavo o atún'],
+    postA:['Batido de leche con plátano, avena y miel en los primeros 30 min','Leche con cacao + bocadillo de jamón o tortilla en los primeros 30 min','Yogur griego con granola, plátano y miel en los primeros 30 min'],
+    comA:['Pasta con salmón y verduras','Arroz con pollo y pimientos','Patata asada con ternera y ensalada','Paella de pollo'],
+    comM:['Arroz con pollo y verduras','Lentejas con arroz y verduras','Pasta con atún y tomate','Quinoa con garbanzos y verduras asadas'],
+    comB:['Ensalada completa con garbanzos, huevo y atún','Pescado a la plancha con verduras y patata pequeña','Pollo al horno con verduras','Crema de verduras + salmón'],
+    cenA:['Tortilla de patata con ensalada','Salmón con boniato asado','Huevos revueltos con pan y verduras'],
+    cenM:['Merluza con patata y verduras','Tortilla de espinacas con pan','Pollo con cuscús y calabacín','Revuelto de setas con pan + yogur'],
+    cenB:['Revuelto de verduras con gambas','Sardinas o caballa con ensalada','Crema de calabaza + tortilla francesa','Pavo a la plancha con verduras salteadas'],
+    cenP:['Pasta con tomate y pollo, ración generosa','Arroz blanco con pollo y verdura cocida','Ñoquis o patata cocida con huevo y aceite']
+  };
+  function meals(d,v,j){
+    var t=d[0], f=d[2], e=d[3], L=[];
+    if(t==='race'){
+      return ['<b>3 h antes:</b> 1 a 2 g de carbos por kg: pan blanco con miel y plátano, o porridge de avena; café si lo tomas habitualmente',
+        '<b>15 min antes de la salida:</b> un gel con agua',
+        '<b>En bici:</b> 40 a 60 g de carbos por hora (isotónico + geles) y bebe cada 15 min',
+        '<b>En carrera:</b> un gel hacia el km 4 o 5 y agua en los avituallamientos',
+        '<b>Después:</b> batido o bocadillo + creatina, y celebra con una buena comida'];
+    }
+    var lvl = (f==='A') ? 'A' : (f==='B' ? 'B' : 'M');
+    L.push('<b>Desayuno:</b> '+pick(M['des'+lvl],v));
+    if(t!=='rest' && t!=='mob'){
+      var pk = (t==='bike'||t==='brick') ? (f==='A'?'bikeA':'bike') : (t==='race'?'run':t);
+      L.push('<b>Antes:</b> '+pick(M.pre[pk]||M.pre.run,v));
+      if(f==='A' && (t==='bike'||t==='brick')) L.push('<b>'+M.dur.split(':')[0]+':</b>'+M.dur.split(':').slice(1).join(':'));
+      if(f==='A' && t==='run') L.push('<b>Durante:</b> 2 geles (minutos 20 y 40) y agua');
+      var post = t==='cf' ? pick(M.postCF,v) : (f==='A' ? pick(M.postA,v) : pick(M.postM,v));
+      L.push('<b>Después:</b> '+post+' + creatina (3 a 5 g)');
+      if(e) L.push('<b>Tras la 2ª sesión:</b> '+pick(M.postM,v+1)+'. Mete un snack (fruta o tortitas) entre las dos sesiones');
+    }
+    var com = (lvl==='A') ? pick(M.comA,v) : (lvl==='B' ? pick(M.comB,v) : pick(M.comM,v));
+    L.push('<b>Comida:</b> '+com+((t==='rest'||t==='mob')?' + creatina (3 a 5 g)':''));
+    var cen = f==='P' ? pick(M.cenP,v)+'. Poca fibra: mañana toca sesión larga' : (lvl==='A' ? pick(M.cenA,v) : (lvl==='B' ? pick(M.cenB,v) : pick(M.cenM,v)));
+    L.push('<b>Cena:</b> '+cen);
+    if(t==='rest' && f==='A') L.push('<b>Extra:</b> añade pan, fruta y zumo en cada comida para cargar carbohidratos');
+    return L;
+  }
+
+  // ---------- Estiramientos por día ----------
+  var S = {
+    pre:{
+      run:'10 min: 3 min de trote muy suave, balanceos de pierna adelante y lateral (10 por pierna), zancadas con rotación (6 por lado), skipping y talones al glúteo (2x20 m), 2 progresivos de 15 s',
+      bike:'10 min: círculos de cadera (10 por lado), gato y camello (8), 5 min muy suave a 18 a 20 km/h y 3x30 s en Z2',
+      swim:'Fuera del agua 5 min: círculos de brazos, rotación externa con banda (15 por brazo), separaciones de banda (15), abrazos y rotaciones de tronco. Dentro: 200 m suaves + 4x25 del foco técnico',
+      cf:'10 a 12 min: 3 min de cardio suave, cadera 90/90, gusano con flexión, sentadilla con pausa, puente, bird dog, banda para hombro y series de aproximación (40 % y 60 %)'
+    },
+    post:{
+      run:['Gemelo con pierna recta contra la pared: 45 s por pierna','Sóleo con rodilla flexionada: 45 s por pierna','Isquiotibiales con el pie sobre un banco: 45 s por pierna','Cuádriceps de pie, talón al glúteo: 45 s por pierna','Flexor de cadera en zancada con rodilla apoyada: 45 s por lado','Rodillo: 1 min en gemelo y 1 min en cuádriceps'],
+      bike:['Flexor de cadera y psoas en zancada: 60 s por lado','Cuádriceps tumbado de lado: 45 s por pierna','Glúteo en figura 4: 45 s por lado','Pectoral en el marco de una puerta: 45 s','Extensión torácica sobre rodillo: 1 min','Cuello, inclinaciones laterales: 20 s por lado'],
+      swim:['Dorsal: manos en la pared y cadera atrás, 45 s','Hombro posterior con brazo cruzado: 30 s por lado','Pectoral en el marco de una puerta: 45 s','Tríceps por detrás de la cabeza: 30 s por lado','Libro abierto tumbado de lado: 8 por lado','Tobillos sentado sobre los talones: 45 s'],
+      cf:['Cadera 90/90: 60 s por lado','Tobillo, rodilla a la pared: 10 por lado','Dislocaciones de hombro con banda: 15','Postura del niño con brazos estirados: 60 s','Paloma para el glúteo: 45 s por lado'],
+      brick:['Flexor de cadera y psoas en zancada: 60 s por lado','Gemelo con pierna recta: 45 s por pierna','Sóleo con rodilla flexionada: 45 s por pierna','Cuádriceps de pie: 45 s por pierna','Glúteo en figura 4: 45 s por lado','Rodillo en gemelo: 1 min por pierna']
+    },
+    restW:['Gato y camello: 10 repeticiones','Cadera 90/90: 60 s por lado','Flexor de cadera en zancada: 60 s por lado','Libro abierto: 8 por lado','Isquios tumbado con banda: 45 s por pierna','Respiración diafragmática tumbado: 2 min'],
+    restS:['Descanso total. Si te apetece: paseo de 30 a 45 min','Opcional: 10 min de movilidad suave (gato y camello, 90/90, libro abierto)'],
+    race:['Antes: 10 min de trote suave, 5 min de rodillo o bici suave y movilidad de hombros con 200 m de nado si está permitido','Después: paseo de 10 min y estiramientos suaves de gemelo, cuádriceps, flexor de cadera y dorsal (30 s cada uno)']
+  };
+  function stretches(d,j){
+    var t=d[0], e=d[3], L=[];
+    if(t==='race') return S.race;
+    if(t==='rest') return j===6 ? S.restS : S.restW;
+    if(t==='mob') return S.restW;
+    var pre = t==='brick' ? S.pre.bike : S.pre[t];
+    L.push('<b>Antes:</b> '+pre);
+    if(e) L.push('<b>Antes de la 2ª:</b> '+S.pre[e[0]]);
+    var post = S.post[t].slice();
+    if(e){ S.post[e[0]].forEach(function(x){ if(post.indexOf(x)<0 && post.length<8) post.push(x); }); }
+    L.push('<b>Después (2 rondas):</b>');
+    return L.concat(post);
+  }
+
+  // ---------- Ejercicios de fuerza ----------
+  var FZ={
+    A:['<b>Cadena anterior</b>','Sentadilla goblet o trasera: 6 a 8 rep','Zancada búlgara: 8 por pierna','Flexiones o press banca: 8 a 10 rep','Plancha frontal: 40 s','<b>Cadena posterior</b>','Peso muerto rumano: 8 rep','Remo con barra o mancuerna: 8 a 10 rep','Puente de glúteo a una pierna: 10 por pierna','Face pull con banda o polea: 15 rep (manguito rotador)'],
+    B:['<b>Cadena anterior</b>','Step-up al cajón: 8 por pierna','Press militar con mancuernas o landmine: 8 rep (ligero si molesta el hombro)','Dead bug: 10 por lado','Pallof press: 10 por lado','<b>Cadena posterior</b>','Peso muerto con barra o trap bar: 5 rep','Hip thrust: 8 a 10 rep','Curl nórdico asistido o curl femoral en fitball: 6 a 8 rep','Dominadas o jalón al pecho: 6 a 8 rep','Gemelo a una pierna, rodilla recta y flexionada: 12 + 12'],
+    C:['<b>Cadena anterior</b>','Sentadilla a una pierna a un cajón: 6 por pierna','Plancha Copenhague (aductores): 20 s por lado','Hollow hold: 30 s','Flexiones: 12 rep','<b>Cadena posterior</b>','Peso muerto a una pierna con mancuerna: 8 por pierna','Puente de isquios con pies en fitball: 10 rep','Remo invertido en anillas o TRX: 10 rep','Bird dog: 8 por lado','Paseo lateral con banda: 12 pasos por lado']
+  };
+  function fz(x){ var m=/^Fuerza ([ABC])/.exec(x); return m?m[1]:null; }
+  function fzBlock(d){
+    var k=null, txt='';
+    if(d[0]==='cf'){ k=fz(d[1]); txt=d[1]; }
+    if(!k && d[3] && d[3][0]==='cf'){ k=fz(d[3][1]); txt=d[3][1]; }
+    if(!k) return '';
+    var L=FZ[k].slice();
+    L.push('<span class="note">Series y carga: '+(txt.split(': ').slice(1).join(': ')||'según el día')+'. Descansa 90 s a 2 min entre series. Si vas al box, haz el WOD y completa con los ejercicios de cadena que no hayan salido.</span>');
+    return '<div class="full"><h4>Fuerza '+k+': ejercicios</h4><ul>'+lis(L)+'</ul></div>';
+  }
+
+  // ---------- Qué hacer, en sencillo ----------
+  var HOW = [
+    [/^Simulacro/,'Ensayo general: bici y carrera seguidas a ritmo de competición, con tu material, tus geles y la transición como el día de la carrera.'],
+    [/^Trote suave/,'Carrera muy tranquila. Debes poder hablar sin esfuerzo; si te ahogas, ve más lento.'],
+    [/^Rodaje largo/,'Carrera larga a ritmo cómodo y constante. El objetivo es aguantar el tiempo, no ir rápido.'],
+    [/^Rodaje/,'Carrera continua a ritmo cómodo, de conversación.'],
+    [/^Carrera técnica/,'Corres suave e intercalas cambios cortos de 1 min algo más rápidos, cuidando la postura.'],
+    [/^Incremento de carrera/,'Empiezas suave y subes el ritmo por tramos hasta un tramo final rápido; terminas soltando.'],
+    [/^Carrera fartlek/,'Juego de ritmos sin pararte: alternas tramos rápidos y suaves sin detenerte en ningún momento.'],
+    [/^Carrera de prueba/,'Test: tras calentar, corres 3 km lo más rápido que puedas a ritmo regular. Apunta el tiempo para compararlo.'],
+    [/^Subir ritmo/,'Activación antes de la carrera: trote suave con 5 aceleraciones cortas de 30 s.'],
+    [/^Natación continua 40/,'Nado en bloques largos simulando aguas abiertas: levanta la vista al frente cada pocas brazadas, como si buscaras una boya.'],
+    [/^Natación continua 1\.3 con test/,'Calentamiento y test: nadas 400 m lo más rápido que puedas sin salir fuerte. Apunta el tiempo.'],
+    [/^Natación test/,'Test: tras calentar, nadas 1.000 m seguidos a buen ritmo y cronometras. Es tu punto de partida.'],
+    [/^Natación suave/,'Nado tranquilo centrado en la técnica; la parte principal con pull buoy entre las piernas.'],
+    [/^Natación técnica/,'Sesión de ejercicios para nadar mejor: patada, ejercicios de brazada y nado suave.'],
+    [/^Natación continua/,'Nado en series largas a ritmo cómodo y constante para ganar resistencia.'],
+    [/^Natación ritmo/,'Series al ritmo que quieres llevar en la carrera (Z3): exigente pero sostenible.'],
+    [/^Natación máximo/,'Sesión corta con sprints de 25 m muy rápidos y un bloque a ritmo de carrera.'],
+    [/^Bici suave 60 con sprints/,'Pedaleo suave con 5 sprints muy cortos de 15 s a tope para activar las piernas.'],
+    [/^Bici suave/,'Pedaleo tranquilo y constante en el rodillo, sin forzar.'],
+    [/^Bici continua/,'Rodillo con ejercicios a una pierna y bloques con más resistencia para pedalear con más fuerza y eficiencia.'],
+    [/^Bici de prueba/,'Test: tras calentar, haces 16 km lo más rápido posible a ritmo regular. Apunta tiempo y velocidad media.'],
+    [/^Bici fuerte/,'Series cortas e intensas (Z4 y Z5) con pedaleo suave entre medias para recuperar.'],
+    [/^Bici con cuestas 60/,'Simula subidas: pones mucha resistencia y mantienes la velocidad sin levantarte del sillín.'],
+    [/^Bici (larga|con cuestas 90)/,'Sesión larga de resistencia: casi todo suave, con bloques algo más intensos. Come y bebe durante.']
+  ];
+  function how(t,x){
+    if(t==='cf'){
+      var k=fz(x);
+      if(k==='A') return 'Fuerza de cuerpo completo con foco en rodilla (sentadilla, zancada) y empuje y tirón de tren superior. Ejercicios en el desplegable.';
+      if(k==='B') return 'Fuerza de cuerpo completo con foco en cadera (peso muerto, hip thrust) y tirón. Ejercicios en el desplegable.';
+      if(k==='C') return 'Sesión corta de estabilidad: ejercicios a una pierna, core y cadena posterior, sin cargas pesadas para llegar fresco al sábado.';
+      return 'Sesión de fuerza o CrossFit. Respeta la intensidad indicada para no llegar cargado a las sesiones de triatlón.';
+    }
+    if(t==='rest') return 'Recuperar también es entrenar: descansa, duerme bien y, si te apetece, haz la movilidad suave.';
+    if(t==='mob') return 'Sesión suave de movilidad y estiramientos, sin esfuerzo.';
+    if(t==='race') return 'Sal tranquilo en el agua, ritmo regular en bici y guarda fuerzas para los últimos km corriendo.';
+    if(t==='brick' && !/^Simulacro/.test(x)) return 'Dos disciplinas seguidas: al terminar la bici te cambias rápido y sales a correr. Acostumbra las piernas al cambio, que al principio se notan pesadas.';
+    for(var i=0;i<HOW.length;i++){ if(HOW[i][0].test(x)) return HOW[i][1]; }
+    return 'Sigue los bloques en orden y respeta las zonas indicadas.';
+  }
+  var GL = [
+    [/Z[1-5]/,'<b>Z1 a Z5:</b> zonas de intensidad. Z1 muy suave, Z2 conversación, Z3 ritmo de carrera, Z4 fuerte, Z5 a tope.'],
+    [/\d+x/,'<b>4x200 +20 s:</b> 4 repeticiones de 200 m descansando 20 s entre cada una. Lo de dentro del paréntesis se repite entero.'],
+    [/tirón/,'<b>Tirón:</b> nadar solo con brazos, con el pull buoy (flotador) entre los muslos.'],
+    [/patada/,'<b>Patada:</b> solo piernas, agarrando una tabla con los brazos estirados.'],
+    [/técnica, 75|m técnica/,'<b>Técnica (natación):</b> ejercicios de brazada a ritmo suave, por ejemplo tocar la mano contraria antes de empezar cada brazada.'],
+    [/agarre anticipado/,'<b>Agarre anticipado:</b> al entrar la mano en el agua, dobla pronto el codo y empuja el agua hacia atrás con mano y antebrazo.'],
+    [/libre y espalda|con espalda/,'<b>Libre y espalda:</b> alterna crol y espalda para soltar.'],
+    [/crol y patada/,'<b>Crol y patada:</b> alterna largos de crol con largos solo de piernas.'],
+    [/brazadas/,'<b>Cuenta brazadas / mira al frente:</b> cuenta las brazadas de un largo (con la mejora serán menos) y levanta la vista al frente como en aguas abiertas.'],
+    [/progresivos/,'<b>Progresivos:</b> aceleraciones de 20 s de suave a casi rápido; vuelves andando o trotando.'],
+    [/una pierna/,'<b>A una pierna:</b> en el rodillo, sueltas un pie del pedal y pedaleas solo con la otra pierna; cambias cada 30 s.'],
+    [/desarrollo duro/,'<b>Desarrollo duro:</b> más resistencia o un piñón más grande; pedaleas con más fuerza manteniendo la velocidad.'],
+    [/contrarreloj/,'<b>Contrarreloj:</b> lo más rápido que puedas sostener de forma regular, sin empezar demasiado fuerte.'],
+    [/aquajogging/,'<b>Aquajogging:</b> correr dentro del agua en la parte honda, sin tocar el fondo.'],
+    [/core/,'<b>Core:</b> ejercicios de abdomen y zona media, como plancha o dead bug.'],
+    [/geles?/,'<b>Gel:</b> sobre de carbohidratos rápidos; tómalo siempre con agua.'],
+    [/recuperación/,'<b>Recuperación:</b> tramo muy suave o parado para recuperar antes del siguiente bloque.'],
+    [/calma/,'<b>Vuelta a la calma:</b> unos minutos muy suaves al final para bajar pulsaciones.'],
+    [/reserva/,'<b>Repeticiones en reserva:</b> terminas la serie pudiendo hacer 2 más. Así ganas fuerza sin llegar al fallo.'],
+    [/patada en flecha/,'<b>Patada en flecha:</b> brazos estirados al frente, uno sobre otro, cabeza neutra mirando al fondo; solo patada. Respira girando la cabeza cuando lo necesites.'],
+    [/6-1-6/,'<b>6-1-6:</b> 6 patadas de lado con un brazo estirado, 1 brazada para girar al otro lado y 6 patadas más. Enseña a rotar hombros y cadera juntos.'],
+    [/dedos arrastrados/,'<b>Dedos arrastrados:</b> en el recobro arrastra las yemas por la superficie del agua; obliga a llevar el codo alto.'],
+    [/crol con espera/,'<b>Crol con espera:</b> una mano espera estirada delante hasta que la otra llega a tocarla; mejora la extensión.'],
+    [/remadas/,'<b>Remadas:</b> boca abajo, brazos delante, mueve las manos como limpiando un cristal para sentir el apoyo en el agua.'],
+    [/puños cerrados/,'<b>Puños cerrados:</b> nada con los puños cerrados; obliga a usar el antebrazo para empujar el agua.'],
+    [/patada lateral/,'<b>Patada lateral:</b> de lado, con el brazo de abajo estirado y la oreja apoyada en él; patada desde la cadera con piernas largas.'],
+    [/ojos de cocodrilo/,'<b>Ojos de cocodrilo:</b> levanta solo los ojos por encima del agua para mirar al frente y vuelve a meter la cabeza antes de respirar de lado.']
+  ];
+  function gloss(x){ var L=[]; GL.forEach(function(g){ if(g[0].test(x)) L.push(g[1]); }); return L; }
+
+  var RUT='rutina.html', CAL='calentamientos.html';
+  var KEY='tri2027-done-v3', done={};
+  try{ var raw=localStorage.getItem(KEY); if(raw) done=JSON.parse(raw)||{}; }catch(e){ done={}; }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(done)); }catch(e){} }
+
+  function dateOf(wi,dj){ var d=new Date(START); d.setDate(d.getDate()+wi*7+dj); return d; }
+  function fmt(d){ return d.getDate()+' '+MON[d.getMonth()]; }
+  var now=new Date(); now.setHours(0,0,0,0);
+  var dayIdx=Math.round((now-START)/86400000);
+  var nowWeek=Math.max(0,Math.min(27,Math.floor(dayIdx/7)));
+  var sel=nowWeek;
+
+  var left=Math.round((RACE-now)/86400000);
+  document.getElementById('count').textContent = left>0 ? ('Faltan '+left+' días') : (left===0?'¡Hoy es la carrera!':'Carrera completada');
+
+  var strip=document.getElementById('strip');
+  W.forEach(function(wk,i){
+    var bt=document.createElement('button');
+    bt.className='wk'+(wk.k==='d'?' d':'')+(wk.race?' race':'');
+    bt.style.setProperty('--pc',PH[wk.p].c);
+    bt.setAttribute('aria-label','Semana '+(i+1)+', '+PH[wk.p].n+(wk.k==='d'?', descarga':''));
+    bt.title='S'+(i+1)+': '+fmt(dateOf(i,0));
+    bt.addEventListener('click',function(){ sel=i; showTab('plan'); render(); });
+    strip.appendChild(bt);
+  });
+  var counts={}, order=[];
+  W.forEach(function(wk){ if(!counts[wk.p]){counts[wk.p]=0;order.push(wk.p);} counts[wk.p]++; });
+  var phEl=document.getElementById('phases');
+  order.forEach(function(p){
+    var d=document.createElement('div');
+    d.style.flex=counts[p]; d.style.setProperty('--pc',PH[p].c);
+    d.textContent=PH[p].n; d.title=PH[p].n+': '+counts[p]+' semanas';
+    phEl.appendChild(d);
+  });
+
+  function esc(t){ return t.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function lis(a){ return a.map(function(x){ return '<li>'+x+'</li>'; }).join(''); }
+
+  function render(){
+    var wk=W[sel];
+    Array.prototype.forEach.call(strip.children,function(c,i){
+      c.classList.toggle('sel',i===sel); c.classList.toggle('now',i===nowWeek && dayIdx>=0 && dayIdx<196);
+    });
+    document.getElementById('wkTitle').textContent='Semana '+(sel+1)+' de 28';
+    document.getElementById('wkDates').textContent=fmt(dateOf(sel,0))+' al '+fmt(dateOf(sel,6))+' '+dateOf(sel,6).getFullYear()+(wk.g?' (Garmin semana '+wk.g+' de 12)':'');
+    var tag = wk.k==='d'?(wk.g?'Pruebas y recuperación':'Descarga'):'';
+    if(wk.g===1) tag='Transición';
+    var total=0, hechas=0;
+    wk.days.forEach(function(d,j){ if(d[0]!=='rest'){ total++; if(done[sel+'-'+j]) hechas++; } });
+    var ph=PH[wk.p];
+    document.getElementById('obj').innerHTML =
+      '<span class="badge'+(ph.lt?' lt':'')+'" style="--pc:'+ph.c+'">'+ph.n+'</span>'+
+      (tag ? '<span class="badge lt" style="--pc:var(--line)">'+tag+'</span>':'')+
+      '<p>'+esc(wk.o)+'</p><span class="prog">'+hechas+' de '+total+' sesiones hechas</span>';
+    var ul=document.getElementById('days'); ul.innerHTML='';
+    wk.days.forEach(function(d,j){
+      var dt=dateOf(sel,j), id=sel+'-'+j, v=sel*7+j;
+      var isToday = dt.getTime()===now.getTime();
+      var li=document.createElement('li');
+      li.className='day t-'+d[0]+(isToday?' today':'')+(done[id]?' done':'');
+      li.style.setProperty('--tc',TC[d[0]]);
+      li.innerHTML='<div class="date"><b>'+DAYN[j]+'</b><span>'+fmt(dt)+'</span></div>'+
+        '<div>'+((j<6 && d[0]!=='race') ? '<p class="am"><a href="'+RUT+'">☀️ Mañana: rutina de rodillas y hombro (14 min)</a></p>' : '')+'<p class="kind">'+KIND[d[0]]+'</p><p class="ses">'+esc(d[1])+'</p>'+
+        '<p class="how"><b>Qué hacer:</b> '+how(d[0],d[1])+'</p>'+
+        (d[3]?'<p class="extra" style="--xc:'+TC[d[3][0]]+'"><b>2ª parte:</b> '+esc(d[3][1])+'</p><p class="how"><b>Qué hacer:</b> '+how(d[3][0],d[3][1])+'</p>':'')+
+        '<p class="meta"><span class="fuel f-'+d[2]+'">'+FUEL[d[2]]+'</span></p>'+
+        '<details class="more"><summary>Comida, estiramientos y cómo leer la sesión</summary><div class="more-grid">'+
+          '<div><h4>Comida</h4><ul>'+lis(meals(d,v,j))+'</ul></div>'+
+          '<div><h4>Estiramientos</h4><ul>'+lis(stretches(d,j))+'</ul><p class="note"><a href="'+CAL+'">Ver calentamientos completos</a></p></div>'+
+          fzBlock(d)+
+          (function(){ var g=gloss(d[1]+' '+(d[3]?d[3][1]:'')); return g.length ? '<div class="full"><h4>Cómo leer la sesión</h4><ul>'+lis(g)+'</ul></div>' : ''; })()+
+        '</div></details></div>'+
+        '<label class="chk"><input type="checkbox" aria-label="Marcar '+DAYN[j]+' '+fmt(dt)+' como hecho"'+(done[id]?' checked':'')+'></label>';
+      li.querySelector('input').addEventListener('change',function(e){
+        if(e.target.checked) done[id]=1; else delete done[id];
+        save(); render();
+      });
+      ul.appendChild(li);
+    });
+    document.getElementById('prev').disabled = sel===0;
+    document.getElementById('next').disabled = sel===27;
+  }
+
+  document.getElementById('prev').addEventListener('click',function(){ if(sel>0){sel--;render();} });
+  document.getElementById('next').addEventListener('click',function(){ if(sel<27){sel++;render();} });
+  document.getElementById('hoy').addEventListener('click',function(){ sel=nowWeek; render(); });
+
+  var tabs=document.querySelectorAll('.tab');
+  function showTab(name){
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', t.dataset.tab===name?'true':'false'); });
+    ['plan','general','tecnica','nutri','stretch','ritmos'].forEach(function(s){ document.getElementById(s).hidden = s!==name; });
+  }
+  tabs.forEach(function(t){ t.addEventListener('click',function(){ showTab(t.dataset.tab); }); });
+
+  function short(t,x){
+    var k=t==='cf'?fz(x):null; if(k) return 'Fuerza '+k;
+    var a=x.split(':')[0].split('. ')[0];
+    return a.length>48 ? a.slice(0,46)+'…' : a;
+  }
+  (function(){
+    var g='';
+    W.forEach(function(wk,i){
+      g+='<button class="gen" data-i="'+i+'" style="--pc:'+PH[wk.p].c+'"><span class="gh"><b>S'+(i+1)+'</b> '+fmt(dateOf(i,0))+' al '+fmt(dateOf(i,6))+'<em>'+PH[wk.p].n+(wk.k==='d'?' · descarga':'')+'</em></span><span class="gd">';
+      wk.days.forEach(function(d,j){
+        g+='<span><i style="background:'+TC[d[0]]+'"></i>'+DAYN[j]+': '+esc(short(d[0],d[1]))+(d[3]?' + '+esc(short(d[3][0],d[3][1])):'')+'</span>';
+      });
+      g+='</span></button>';
+    });
+    var gl=document.getElementById('genlist'); gl.innerHTML=g;
+    gl.querySelectorAll('.gen').forEach(function(b){ b.addEventListener('click',function(){ sel=+b.dataset.i; showTab('plan'); render(); window.scrollTo(0,0); }); });
+  })();
+
+  render();
+})();
+</script>
+<nav class="appnav" aria-label="Secciones"><a href="index.html" aria-current="page"><span aria-hidden="true">📅</span>Calendario</a><a href="rutina.html"><span aria-hidden="true">☀️</span>Mañana</a><a href="calentamientos.html"><span aria-hidden="true">🔥</span>Calentar</a></nav>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+TRIATLÓN 2027: CÓMO INSTALARLA EN ANDROID
+
+Mejor hacerlo desde un ordenador (pasos 1 a 3) y luego instalar en el móvil.
+
+1. CREA UNA CUENTA EN GITHUB (gratis)
+   - Entra en https://github.com y regístrate.
+
+2. SUBE LA APP
+   - Arriba a la derecha: "+" > "New repository".
+   - Nombre: triatlon. Marca "Public". Pulsa "Create repository".
+   - Pulsa "uploading an existing file".
+   - Descomprime el zip y arrastra TODO su contenido (los 3 .html, manifest.json, sw.js y la carpeta icons).
+   - Pulsa "Commit changes".
+
+3. ACTIVA LA WEB
+   - En el repositorio: "Settings" > "Pages".
+   - En "Branch" elige "main" y "/ (root)". Pulsa "Save".
+   - Espera 1 o 2 minutos. Tu app estará en:
+     https://TU-USUARIO.github.io/triatlon/
+
+4. INSTALA EN EL MÓVIL (recomendado)
+   - Abre ese enlace en Chrome en tu Android.
+   - Menú (tres puntos) > "Instalar aplicación" (o "Añadir a pantalla de inicio" > "Instalar").
+   - Aparecerá el icono "Triatlón" en tu cajón de apps, se abre a pantalla completa y funciona sin internet.
+
+5. OPCIONAL: GENERAR UN ARCHIVO .APK
+   - Entra en https://www.pwabuilder.com y pega el enlace del paso 3. Pulsa "Start".
+   - "Package For Stores" > "Android" > "Generate Package" (deja las opciones por defecto).
+   - Descarga el zip. Dentro está el archivo .apk.
+   - Pásalo al móvil, ábrelo y permite "Instalar apps de origen desconocido" si te lo pide.
+
+NOTAS
+   - Las sesiones marcadas como hechas se guardan dentro de la app instalada (no se pasan desde la versión de Claude).
+   - Si cambias algo, sube de nuevo el archivo a GitHub; la app se actualiza al abrirla con internet.
+   - El repositorio es público: cualquiera con el enlace podría verlo, aunque nadie lo encontrará si no lo compartes.

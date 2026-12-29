@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#12283A">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calentamientos del plan de triatlón</title>
+<meta name="claude:search" content="Guía móvil de calentamientos para cada tipo de sesión de un plan de triatlón: correr, bici en rodillo, natación, fuerza, CrossFit, brick, tests y día de carrera. Cada calentamiento indica su duración total y los ejercicios con repeticiones o minutos, en tarjetas desplegables tipo app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EAF1F4; --surface:#FFFFFF; --ink:#12283A; --muted:#566978; --line:#D2DEE5;
+  --swim:#1F78B4; --bike:#2E8B57; --run:#C23A2E; --cf:#5E5A7A; --race:#D49A00; --knee:#B5651D; --sh:#1F78B4;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1922; --surface:#14232E; --ink:#E5EDF2; --muted:#93A5B2; --line:#243849;
+    --swim:#55A9E0; --bike:#4DBB80; --run:#EA6A5B; --cf:#A49ECB; --race:#F0B72A; --knee:#E39A5A; --sh:#55A9E0;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1922; --surface:#14232E; --ink:#E5EDF2; --muted:#93A5B2; --line:#243849;
+  --swim:#55A9E0; --bike:#4DBB80; --run:#EA6A5B; --cf:#A49ECB; --race:#F0B72A; --knee:#E39A5A; --sh:#55A9E0;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Barlow,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px 56px}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(2.1rem,8vw,3rem)}
+.sub{color:var(--muted);margin:6px 0 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0}
+.chip{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .95rem Barlow,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer;text-decoration:none}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--swim);outline-offset:2px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px;border-left:5px solid var(--tc,var(--line))}
+.note{color:var(--muted);font-size:.9rem}
+.btn{appearance:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 .9rem Barlow,sans-serif;padding:6px 12px;border-radius:8px;cursor:pointer}
+
+details.card{padding:0}
+details.card summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary h2{font-size:1.55rem}
+.dur{font:600 .9rem Barlow,sans-serif;background:var(--bg);border:1px solid var(--line);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.steps{list-style:none;margin:0;padding:0 16px 14px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:28px 1fr auto;gap:8px;padding:9px 0;border-top:1px solid var(--line);counter-increment:s}
+.steps li::before{content:counter(s);font:700 1.1rem "Barlow Condensed",sans-serif;color:var(--tc)}
+.steps b{font-weight:600}
+.steps .q{color:var(--muted);font-size:.9rem;text-align:right;white-space:nowrap}
+.steps small{display:block;color:var(--muted);font-size:.88rem}
+.tip{margin:0 16px 14px;padding:10px 12px;background:var(--bg);border-radius:10px;font-size:.92rem}
+
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+.appnav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.appnav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 10px;color:var(--muted);text-decoration:none;font:600 .8rem Barlow,"Helvetica Neue",Arial,sans-serif}
+.appnav a span{font-size:1.35rem;line-height:1}
+.appnav a[aria-current="page"]{color:var(--ink)}
+.appnav a[aria-current="page"] span{transform:scale(1.1)}
+.appnav a:focus-visible{outline:3px solid var(--swim);outline-offset:-3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Calentamientos</h1>
+  <p class="sub">Qué hacer antes de cada sesión del plan y cuánto dura. Toca una tarjeta para abrirla.</p>
+  <nav class="chips" aria-label="Ir a">
+    <a class="chip" href="#correr">Correr</a><a class="chip" href="#bici">Bici</a><a class="chip" href="#natacion">Natación</a><a class="chip" href="#fuerza">Fuerza</a><a class="chip" href="#crossfit">CrossFit</a><a class="chip" href="#brick">Brick</a><a class="chip" href="#tests">Tests</a><a class="chip" href="#carrera">Día de carrera</a>
+  </nav>
+  <div id="list"></div>
+  <div class="card" style="--tc:var(--race)">
+    <h2 style="font-size:1.4rem">Después de cada sesión</h2>
+    <p class="note" style="margin:6px 0 0">5 min muy suaves para bajar pulsaciones y los estiramientos del día que tienes en el calendario.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var D=[
+    {id:'correr',t:'Correr',d:'10 min',c:'var(--run)',s:[
+      ['Trote muy suave o caminar rápido','3 min','En cinta: 5 a 6 km/h caminando.'],
+      ['Balanceos de pierna adelante y atrás','10 por pierna','Apóyate en una pared y suelta la pierna.'],
+      ['Balanceos laterales','10 por pierna',''],
+      ['Zancadas con rotación de tronco','6 por lado','Gira el tronco hacia la pierna de delante.'],
+      ['Skipping','2 x 20 m','Rodillas arriba, pasos cortos y rápidos.'],
+      ['Talones al glúteo','2 x 20 m',''],
+      ['Progresivos','2 x 15 s','De suave a casi rápido; vuelve andando.']],
+      tip:'Antes de series, fartlek o test añade 5 min en Z1 a Z2 y 4 progresivos de 20 s.'},
+    {id:'bici',t:'Bici en rodillo',d:'10 min',c:'var(--bike)',s:[
+      ['Círculos de cadera','10 por lado','De pie, fuera de la bici.'],
+      ['Gato y camello','8','A cuatro patas, redondea y arquea la espalda.'],
+      ['Pedaleo muy suave','5 min','18 a 20 km/h, piernas sueltas.'],
+      ['Aceleraciones','3 x 30 s','En Z2 (22 a 25 km/h) con 30 s suaves entre cada una.'],
+      ['Pedaleo suave','1 min','Y empieza la sesión.']],
+      tip:'Antes de la bici fuerte o del test de 16 km añade 2 x 1 min en Z3 (25 a 28 km/h).'},
+    {id:'natacion',t:'Natación',d:'5 min fuera + 8 min dentro',c:'var(--swim)',s:[
+      ['Círculos de brazos','10 adelante + 10 atrás','Fuera del agua.'],
+      ['Rotación externa con banda','15 por brazo','Codo pegado al cuerpo. Clave para el manguito rotador.'],
+      ['Separaciones de banda','15','Junta las escápulas sin subir los hombros.'],
+      ['Abrazos cruzados','10','Abre y cierra los brazos delante del pecho.'],
+      ['Rotaciones de tronco','10',''],
+      ['Nado suave','200 m','Dentro del agua, alternando crol y espalda.'],
+      ['Técnica del foco de la semana','4 x 25 m','El ejercicio viene en la sesión del viernes del calendario.']],
+      tip:'Si notas el hombro, alarga el nado suave a 300 m y no uses palas.'},
+    {id:'fuerza',t:'Fuerza A, B y C',d:'10 a 12 min',c:'var(--cf)',s:[
+      ['Cardio suave','3 min','Bici, remo o comba.'],
+      ['Cadera 90/90','5 por lado','Sentado, gira las rodillas de un lado a otro.'],
+      ['Gusano con flexión','5','De pie, camina con las manos hasta plancha, una flexión y vuelve.'],
+      ['Sentadilla con pausa sin peso','10','2 s abajo.'],
+      ['Puente de glúteo','10',''],
+      ['Bird dog','6 por lado','A cuatro patas, estira brazo y pierna contrarios.'],
+      ['Banda para hombro','15 separaciones + 10 rotaciones externas por brazo',''],
+      ['Series de aproximación','1 x 5 al 40 % + 1 x 3 al 60 %','Del primer ejercicio, antes de las series de trabajo.']],
+      tip:'Fuerza A: añade 10 sentadillas goblet ligeras. Fuerza B: 10 buenos días con barra vacía o palo. Fuerza C: 2 x 20 s de equilibrio a una pierna.'},
+    {id:'crossfit',t:'CrossFit',d:'calentamiento del box + 3 min',c:'var(--cf)',s:[
+      ['Calentamiento del box','el que marque la clase',''],
+      ['Rotación externa con banda','15 por brazo','Siempre que haya trabajo por encima de la cabeza.'],
+      ['Separaciones de banda','15',''],
+      ['Alcances en estrella','6 por pierna','Si el WOD tiene saltos o carrera.']],
+      tip:''},
+    {id:'brick',t:'Brick (bici + carrera)',d:'10 min',c:'var(--bike)',s:[
+      ['Calentamiento de bici','10 min','El de la tarjeta de bici.'],
+      ['Transición','sin calentar','Te cambias rápido y sales a correr.'],
+      ['Primeros minutos corriendo','3 a 5 min','Zancada corta y rápida hasta que las piernas se suelten.']],
+      tip:''},
+    {id:'tests',t:'Tests y series',d:'15 min',c:'var(--run)',s:[
+      ['Calentamiento de la disciplina','10 min','Correr, bici o natación.'],
+      ['Ritmo suave','5 min','Z1 a Z2.'],
+      ['Progresivos o aceleraciones','4 x 20 s','Acercándote al ritmo del test.']],
+      tip:'Los tests del plan Garmin ya incluyen el calentamiento en la propia sesión: síguelo tal cual.'},
+    {id:'carrera',t:'Día de carrera',d:'20 a 25 min',c:'var(--race)',s:[
+      ['Trote suave + movilidad dinámica','10 min','Balanceos de pierna y zancadas con rotación.'],
+      ['Bici suave','5 min','Si hay rodillo o espacio; si no, salta este paso.'],
+      ['Hombro con banda','3 min','Círculos, rotación externa y separaciones.'],
+      ['Nado suave','200 m','Si está permitido, con 2 aceleraciones de 25 m.'],
+      ['Termina','10 a 15 min antes de la salida','Ve a la cámara de llamadas tranquilo.']],
+      tip:'Tu FC estará más alta por los nervios: es normal.'}
+  ];
+  var h='';
+  D.forEach(function(x,i){
+    h+='<details class="card" id="'+x.id+'" style="--tc:'+x.c+'"'+(i===0?' open':'')+'><summary><h2>'+x.t+'</h2><span class="dur">'+x.d+'</span></summary><ol class="steps">';
+    x.s.forEach(function(s){ h+='<li><div><b>'+s[0]+'</b>'+(s[2]?'<small>'+s[2]+'</small>':'')+'</div><span class="q">'+s[1]+'</span></li>'; });
+    h+='</ol>'+(x.tip?'<p class="tip">'+x.tip+'</p>':'')+'</details>';
+  });
+  document.getElementById('list').innerHTML=h;
+  function openHash(){ var id=location.hash.slice(1); var el=id&&document.getElementById(id); if(el&&el.tagName==='DETAILS'){ el.open=true; el.scrollIntoView(); } }
+  window.addEventListener('hashchange',openHash); openHash();
+})();
+</script>
+<nav class="appnav" aria-label="Secciones"><a href="index.html"><span aria-hidden="true">📅</span>Calendario</a><a href="rutina.html"><span aria-hidden="true">☀️</span>Mañana</a><a href="calentamientos.html" aria-current="page"><span aria-hidden="true">🔥</span>Calentar</a></nav>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+</body>
+</html>
